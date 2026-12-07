@@ -96,4 +96,4 @@ Updates install themselves: when you are online the newest version is always loa
 
 ## License
 
-[MIT](LICENSE) © 2026 Eren Tozlu · [ehcrea.com](https://ehcrea.com)
+[MIT](LICENSE) © 2026 E. Tozlu · [ehcrea.com](https://ehcrea.com)
