@@ -113,15 +113,24 @@
   ];
 
   const PRESETS = [
-    { name: 'Stainless bolts in an aluminium boat hull', a: 'ss316p', b: 'aluminium', env: 'harsh', area: 'favourable' },
-    { name: 'Aluminium rivets in a CFRP panel', a: 'aluminium', b: 'graphite', env: 'harsh', area: 'unfavourable' },
-    { name: 'Titanium fasteners in a CFRP structure', a: 'titanium', b: 'graphite', env: 'harsh', area: 'favourable' },
-    { name: 'Copper pipe joined to galvanized steel pipe', a: 'copper', b: 'zinc', env: 'normal', area: 'similar' },
-    { name: 'Bronze propeller on a steel hull', a: 'nab', b: 'steel', env: 'harsh', area: 'favourable' },
-    { name: 'Zinc sacrificial anode on a steel structure', a: 'zinc', b: 'steel', env: 'harsh', area: 'unfavourable' },
-    { name: 'Stainless 304 sheet with 316 screws', a: 'ss304p', b: 'ss316p', env: 'normal', area: 'favourable' },
-    { name: 'Aluminium heat sink on a copper busbar (indoor)', a: 'aluminium', b: 'copper', env: 'controlled', area: 'similar' },
-    { name: 'Steel bolts in a copper-nickel flange', a: 'steel', b: 'cuni9010', env: 'harsh', area: 'unfavourable' },
+    { name: 'Stainless bolts in an aluminium boat hull', a: 'ss316p', b: 'aluminium', env: 'harsh', area: 'favourable',
+      shape: 'bolt', part: 'ss316p', base: 'aluminium', lesson: 'A small cathode limits the current, but in seawater the aluminium around each hole still suffers. Isolate the bolts.' },
+    { name: 'Aluminium rivets in a CFRP panel', a: 'aluminium', b: 'graphite', env: 'harsh', area: 'unfavourable',
+      shape: 'rivet', part: 'aluminium', base: 'graphite', lesson: 'The worst combination: tiny anodes in a large, very noble cathode. The rivets go first.' },
+    { name: 'Titanium fasteners in a CFRP structure', a: 'titanium', b: 'graphite', env: 'harsh', area: 'favourable',
+      shape: 'rivet', part: 'titanium', base: 'graphite', lesson: 'Titanium is protected by its oxide film, which is why it is used to fasten carbon fibre in aircraft.' },
+    { name: 'Copper pipe joined to galvanized steel pipe', a: 'copper', b: 'zinc', env: 'normal', area: 'similar',
+      shape: 'pipe', part: 'copper', base: 'zinc', lesson: 'The zinc layer goes first, then the steel below it. An insulating (dielectric) union breaks the circuit.' },
+    { name: 'Bronze propeller on a steel hull', a: 'nab', b: 'steel', env: 'harsh', area: 'favourable',
+      shape: 'prop', part: 'nab', base: 'steel', lesson: 'The steel hull is the anode. Zinc or aluminium anodes near the propeller take over that role.' },
+    { name: 'Zinc sacrificial anode on a steel structure', a: 'zinc', b: 'steel', env: 'harsh', area: 'unfavourable',
+      shape: 'block', part: 'zinc', base: 'steel', lesson: 'Galvanic corrosion put to work: the zinc is meant to dissolve, so that the steel does not.' },
+    { name: 'Stainless 304 sheet with 316 screws', a: 'ss304p', b: 'ss316p', env: 'normal', area: 'favourable',
+      shape: 'bolt', part: 'ss316p', base: 'ss304p', lesson: 'Close neighbours in the series, so hardly any driving force. Crevices are the bigger worry here.' },
+    { name: 'Aluminium heat sink on a copper busbar (indoor)', a: 'aluminium', b: 'copper', env: 'controlled', area: 'similar',
+      shape: 'sink', part: 'aluminium', base: 'copper', lesson: 'Dry air keeps this joint healthy. If condensation is possible, use tin or nickel plating and joint compound.' },
+    { name: 'Steel bolts in a copper-nickel flange', a: 'steel', b: 'cuni9010', env: 'harsh', area: 'unfavourable',
+      shape: 'bolt', part: 'steel', base: 'cuni9010', lesson: 'Small steel bolts face a large noble flange, so they waste away first. Choose bolts slightly more noble than the flange.' },
   ];
 
   const api = { GROUPS, MATERIALS, BY_ID, ENVIRONMENTS, AREAS, LEVELS, PRESETS };

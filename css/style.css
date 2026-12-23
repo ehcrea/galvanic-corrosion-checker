@@ -461,3 +461,79 @@ input, select, textarea { max-width: 100%; }
   .hero { grid-template-columns: 1fr; grid-template-areas: "chip" "main" "side"; }
   .status-chip { justify-self: start; }
 }
+
+/* ---------- Animated cell, real joints, quiz, theory figures (js/learn.js) ---------- */
+:root { --p-el: #7a5200; --p-ion: #b8481a; --p-o2: #1f5ea8; --p-oh: #117a52; --water: #9cc7ea; --air: #f1f5fa; }
+:root[data-theme="dark"] { --p-el: #f0c050; --p-ion: #f08a4b; --p-o2: #7db4f5; --p-oh: #52cf9b; --water: #1c4468; --air: #12171e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --p-el: #f0c050; --p-ion: #f08a4b; --p-o2: #7db4f5; --p-oh: #52cf9b; --water: #1c4468; --air: #12171e; } }
+
+@media (min-width: 1001px) { .inputs { position: sticky; align-self: start; } }
+#hero { scroll-margin-top: 76px; }
+
+#cell { min-height: 250px; overflow: hidden; border-radius: 8px; }
+#cell svg { display: block; }
+#cell .air { fill: var(--air); }
+#cell .water { fill: var(--water); } #cell .water.back { opacity: .45; } #cell .water.front { opacity: .75; }
+#cell .pit { fill: var(--water); stroke: var(--p-ion); stroke-width: 2; }
+#cell .joint { stroke: #000; stroke-opacity: .45; stroke-width: 1.5; fill: none; }
+#cell .coat { fill: var(--accent); }
+#cell .ins-a { fill: #f2efe6; } #cell .ins-b { fill: #6d6a60; }
+#cell .p text { font: 700 10px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--accent-ink); }
+#cell .el circle { fill: var(--p-el); stroke: var(--accent-ink); } #cell .ion circle { fill: var(--p-ion); }
+#cell .o2 circle { fill: var(--p-o2); } #cell .oh circle { fill: var(--p-oh); } #cell .oh text { font-size: 9px; }
+.cell-ctl { display: inline-flex; gap: 6px; }
+.cell-names { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; font-weight: 600; }
+.cell-names span { min-width: 0; } .cell-names .n-c { text-align: right; }
+.cell-names small { display: block; font-weight: 600; font-size: 12px; color: var(--anode); } .cell-names .n-c small { color: var(--cathode); }
+.cell-text { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); max-width: none; min-height: 62px; }
+.cell-text.ok { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.cell-text.mid { background: var(--warn-bg); } .cell-text.bad { background: var(--err-bg); }
+.cell-q { margin: 14px 0 6px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+.chip:hover { background: var(--surface-2); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.cell-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-2); }
+.cell-key li { display: flex; align-items: center; gap: 6px; }
+.cell-key i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.k-el { background: var(--p-el); } .k-ion { background: var(--p-ion); } .k-o2 { background: var(--p-o2); } .k-oh { background: var(--p-oh); }
+.cell-note { margin: 10px 0 0; }
+
+.gallery-note { margin-top: -6px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.joint-card { font: inherit; color: var(--text); text-align: left; display: flex; flex-direction: column; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; overflow: hidden; transition: border-color .15s; }
+.joint-card:hover { border-color: var(--accent); }
+.joint-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.joint-card svg { width: 100%; height: 96px; background: var(--surface-2); transition: background-color .15s; }
+.joint-card:hover svg { background: var(--accent-soft); }
+.joint-card .flow { stroke: var(--p-o2); stroke-width: 3; stroke-dasharray: 8 6; fill: none; }
+.jc-body { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; min-width: 0; }
+.jc-chip { color: var(--lvl); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.jc-text { color: var(--text-2); font-size: 13px; }
+
+.quiz p { margin: 0 0 12px; }
+.quiz-top { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-3); margin-bottom: 10px; }
+.quiz-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.quiz-bar i { display: block; height: 100%; background: var(--accent); }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-opt { font: inherit; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; padding: 12px; min-height: 64px; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; }
+.quiz-opt i { width: 28px; height: 28px; border-radius: 6px; flex: none; border: 1px solid var(--border-strong); }
+.quiz-opt span { min-width: 0; overflow-wrap: anywhere; }
+.quiz-opt:not(:disabled):hover { background: var(--surface-2); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
+.quiz-opt.wrong { border-color: var(--err); background: var(--err-bg); }
+.quiz .quiz-fb { margin: 12px 0; } .quiz-fb.ok b { color: var(--ok); } .quiz-fb.bad b { color: var(--err); }
+.quiz-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz .quiz-score { font-size: 20px; font-weight: 650; outline: none; }
+
+.theory p, .theory li { max-width: 75ch; }
+.fig { margin: 14px 0 18px; max-width: 620px; }
+.fig svg { display: block; width: 100%; height: auto; background: var(--surface-2); border-radius: 8px; }
+.fig figcaption { margin-top: 6px; font-size: 12px; color: var(--text-3); line-height: 1.5; }
+.fig .f-an { fill: var(--anode); } .fig .f-ca { fill: var(--cathode); } .fig .f-wa { fill: var(--water); }
+.fig .f-pit { fill: var(--water); } .fig .f-ar { stroke: var(--text); stroke-width: 1.6; fill: none; } .fig .f-hd { fill: var(--text); }
+.fig text { font: 700 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--accent-ink); } .fig text.f-dk { fill: var(--text); }
+
+@media (max-width: 480px) { .quiz-opts { grid-template-columns: 1fr; } }
+@media print { #quiz-card, #gallery-card, .cell-ctl, .cell-q, .chips { display: none; } .inputs { position: static; } }

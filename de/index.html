@@ -43,7 +43,7 @@
   <meta name="apple-mobile-web-app-title" content="Galvanic">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/style.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=3">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('galv.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -55,7 +55,7 @@
       <img class="logo" src="../icons/favicon.svg" alt="" width="30" height="30">
       <div>
         <h1>Kontaktkorrosions-Prüfer</h1>
-        <p class="subtitle">Paarungen unterschiedlicher Metalle · ASTM-G82-Meerwasserreihe · v1.0</p>
+        <p class="subtitle">Paarungen unterschiedlicher Metalle · ASTM-G82-Meerwasserreihe · v1.1</p>
       </div>
     </div>
     <div class="toolbar">
@@ -127,7 +127,7 @@
     </form>
 
     <!-- ================= RESULTS ================= -->
-    <section class="results" aria-live="polite">
+    <section class="results">
       <div class="card hero" id="hero">
         <div class="hero-main">
           <div class="hero-label">Potentialdifferenz ΔE</div>
@@ -141,10 +141,39 @@
       <div class="card">
         <div class="card-head"><h2>Risikoanzeige</h2><span class="badge" id="env-badge"></span></div>
         <div id="meter"></div>
-        <p class="risk-text" id="risk-text"></p>
+        <p class="risk-text" id="risk-text" aria-live="polite"></p>
+      </div>
+
+      <div class="card cell-card">
+        <div class="card-head"><h2>So läuft es ab</h2>
+          <span class="cell-ctl"><button type="button" class="btn" id="cell-play">Pause</button><button type="button" class="btn" id="cell-replay">Neu starten</button></span>
+        </div>
+        <div id="cell"></div>
+        <div class="cell-names" id="cell-names"></div>
+        <p class="cell-text" id="cell-text" aria-live="polite"></p>
+        <p class="cell-q">Was passiert, wenn Sie die Verbindung ändern?</p>
+        <div class="chips" id="cell-measures"></div>
+        <ul class="cell-key">
+          <li><i class="k-el"></i><span>Elektronen, durch das Metall</span></li>
+          <li><i class="k-ion"></i><span>Metallionen, verlassen die Anode</span></li>
+          <li><i class="k-o2"></i><span>Sauerstoff, wird an der Kathode verbraucht</span></li>
+          <li><i class="k-oh"></i><span>Hydroxidionen, entstehen an der Kathode</span></li>
+        </ul>
+        <p class="card-note cell-note">Darstellung, nicht maßstäblich. Das Tempo folgt ΔE, dem Flächenverhältnis und der Umgebung; es ist keine Korrosionsrate.</p>
       </div>
 
       <div class="card issues" id="issues" hidden></div>
+
+      <div class="card" id="advice-card">
+        <h2>Empfehlungen</h2>
+        <ul class="advice" id="advice"></ul>
+      </div>
+
+      <div class="card" id="gallery-card">
+        <h2>Verbindungen aus der Praxis und was sie lehren</h2>
+        <p class="card-note gallery-note">Wählen Sie eine aus, um sie in den Prüfer zu laden.</p>
+        <div class="gallery" id="gallery"></div>
+      </div>
 
       <div class="card">
         <div class="card-head">
@@ -160,9 +189,9 @@
         <div class="metrics" id="metrics"></div>
       </div>
 
-      <div class="card" id="advice-card">
-        <h2>Empfehlungen</h2>
-        <ul class="advice" id="advice"></ul>
+      <div class="card" id="quiz-card">
+        <h2>Quiz: Welches Metall korrodiert?</h2>
+        <div class="quiz" id="quiz"></div>
       </div>
 
       <details class="card lib" id="lib-matrix">
@@ -187,6 +216,7 @@
 <li>eine elektrisch leitende (metallische) Verbindung zwischen ihnen,</li>
 <li>ein durchgehender Elektrolyt (Meerwasser, Kondensat, feuchte Ablagerungen), der beide benetzt.</li>
 </ol>
+<figure class="fig"><svg viewBox="0 0 600 190" aria-hidden="true"><rect class="f-wa" x="60" y="30" width="480" height="70"/><rect class="f-an" x="60" y="100" width="240" height="70"/><rect class="f-ca" x="300" y="100" width="240" height="70"/><path class="f-pit" d="M190 99C205 132 275 132 292 99Z"/><path class="f-ar" d="M180 150H410"/><path class="f-hd" d="M410 144l12 6-12 6Z"/><path class="f-ar" d="M400 65H190"/><path class="f-hd" d="M190 59l-12 6 12 6Z"/><text x="105" y="140" text-anchor="middle">1</text><text x="495" y="140" text-anchor="middle">1</text><text x="330" y="140" text-anchor="middle">2</text><text class="f-dk" x="330" y="54" text-anchor="middle">3</text></svg><figcaption>Der geschlossene Stromkreis: (1) zwei Werkstoffe mit unterschiedlichem Potential, (2) Elektronen durch das Metall, (3) Ionen durch den Elektrolyten. Orange ist die Anode, blau die Kathode.</figcaption></figure>
 <h3>Praktische Spannungsreihe statt elektrochemischer Spannungsreihe</h3>
 <p>Die Standardelektrodenpotentiale (elektrochemische Spannungsreihe) gelten für reine Metalle in Lösungen ihrer eigenen Ionen bei Aktivität eins und stufen Aluminium und Titan als sehr unedel ein. In der Praxis verschieben ihre passiven Oxidschichten sie weit in Richtung edel. Eine <b>galvanische (praktische) Spannungsreihe</b> listet stattdessen gemessene Korrosionspotentiale realer Legierungen in einer bestimmten Umgebung. ASTM G82 beschreibt den Aufbau einer solchen Reihe und betont, dass sie nur für die Umgebung gilt, in der sie gemessen wurde. Dieses Werkzeug verwendet die klassische Reihe in strömendem Meerwasser (LaQue, 1975), die am weitesten verbreitet ist und für andere wässrige Umgebungen eine konservative Referenz darstellt.</p>
 <p>Edelstähle erscheinen zweimal: <b>passiv</b> (belüftete, freie Oberflächen) und <b>aktiv</b> (in Spalten, unter Ablagerungen oder in stehendem, sauerstoffarmem Wasser). Dieselbe Legierung kann je nach Ort die Seite in einer Paarung wechseln.</p>
@@ -204,6 +234,7 @@
 <h3>Einfluss des Flächenverhältnisses</h3>
 <p>Ladungserhaltung verlangt I<sub>a</sub> = I<sub>c</sub>. Ist die kathodische Reaktion durch den Sauerstofftransport zur Kathodenoberfläche begrenzt, ist der galvanische Strom etwa proportional zur Kathodenfläche, und die anodische Stromdichte beträgt</p>
 <p class="formula">i<sub>a</sub> ≈ i<sub>c</sub> · A<sub>c</sub> / A<sub>a</sub></p>
+<figure class="fig"><svg viewBox="0 0 600 170" aria-hidden="true"><rect class="f-wa" x="20" y="14" width="260" height="66"/><rect class="f-ca" x="20" y="80" width="260" height="70"/><rect class="f-an" x="132" y="80" width="36" height="70"/><path class="f-pit" d="M132 79C134 128 166 128 168 79Z"/><rect class="f-wa" x="320" y="14" width="260" height="66"/><rect class="f-an" x="320" y="80" width="260" height="70"/><rect class="f-ca" x="432" y="80" width="36" height="70"/><path class="f-pit" d="M380 79C392 90 420 90 432 79ZM468 79C480 90 508 90 520 79Z"/><path class="f-ar" d="M50 38Q100 34 138 62"/><path class="f-hd" d="M133 66l13 3-5-13Z"/><path class="f-ar" d="M250 38Q200 34 162 62"/><path class="f-hd" d="M167 66l-13 3 5-13Z"/><path class="f-ar" d="M440 60Q420 40 398 64"/><path class="f-hd" d="M392 60l0 13 11-7Z"/><path class="f-ar" d="M460 60Q480 40 502 64"/><path class="f-hd" d="M508 60l0 13-11-7Z"/><text x="60" y="122" text-anchor="middle">Ac</text><text class="f-dk" x="150" y="100" text-anchor="middle">Aa</text><text x="360" y="122" text-anchor="middle">Aa</text><text x="450" y="122" text-anchor="middle">Ac</text></svg><figcaption>Links: Eine kleine Anode in einer großen Kathode nimmt den gesamten Strom auf und wird tief abgetragen. Rechts: Bei einer kleinen Kathode in einer großen Anode bleibt der Angriff flach und nahe der Verbindung.</figcaption></figure>
 <p>Eine kleine Anode neben einer großen Kathode (Stahlniete in Kupferblech) korrodiert sehr schnell; eine große Anode mit kleiner Kathode (Edelstahlschrauben in Aluminiumblech) erleidet nur einen milden, verteilten Angriff (Fontana, 1986; Francis, 2001). Aus demselben Grund ist es gefährlich, nur die Anode zu beschichten: jeder Beschichtungsfehler wird zu einer winzigen Anode gegenüber der ganzen Kathode.</p>
 <h3>Weitere Einflüsse</h3>
 <ul>
@@ -252,7 +283,7 @@
 
   <dialog class="about" id="about" aria-labelledby="about-title">
     <form method="dialog"><button class="btn btn-icon about-close" title="Schließen" aria-label="Schließen">✕</button></form>
-    <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Kontaktkorrosions-Prüfer</h2><p>Version 1.0 · von E. Tozlu</p></div></div>
+    <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Kontaktkorrosions-Prüfer</h2><p>Version 1.1 · von E. Tozlu</p></div></div>
 <p>Ein kostenloses Werkzeug im Browser, das das Risiko der Kontaktkorrosion (galvanischen Korrosion) zweier sich berührender Werkstoffe prüft. Werkstoffe und Umgebung wählen: es zeigt die Potentialdifferenz in der galvanischen Spannungsreihe in Meerwasser, welcher Werkstoff korrodiert, ein farbcodiertes Risiko mit dem Einfluss des Flächenverhältnisses und Empfehlungen. Alle Berechnungen laufen in Ihrem Browser.</p>
 <p>Die Potentiale folgen der galvanischen Spannungsreihe aus ASTM G82 (nach LaQue); die Grenzwerte der Umgebungen folgen der Anodic-Index-Richtlinie, wie sie mit MIL-STD-889 verwendet wird. Der Theorieteil und das Literaturverzeichnis erklären die Methode.</p>
 <p>Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge und Projekte auf <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
@@ -281,6 +312,7 @@
 <p>Das Flächenverhältnis verschiebt die Stufe um eins nach oben (kleine Anode, große Kathode) oder nach unten (große Anode, kleine Kathode). Ist der negativere Partner ein sehr stabil passiver Werkstoff (Titan, Legierung C-276, Platin, Graphit), korrodiert er selbst nicht und die Stufe ist Gering; andere Metalle kann er trotzdem angreifen.</p>
 <h3>Tipps</h3>
 <ul>
+<li><b>So läuft es ab</b> zeigt die gewählte Paarung als Animation. Die Schaltflächen darunter zeigen, was Isolierung, Trockenheit oder eine Beschichtung ändert.</li>
 <li>Balken im Diagramm der Spannungsreihe anklicken, um Werkstoff B zu wählen, Umschalt-Klick für A.</li>
 <li>Die Verträglichkeitsmatrix zeigt jede Paarung für die aktuelle Umgebung und das Flächenverhältnis; Zelle anklicken, um sie zu laden.</li>
 <li><b>Link kopieren</b> speichert Paarung und Umgebung in einem Link.</li>
@@ -290,9 +322,10 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../js/i18n.js?v=2"></script>
-  <script src="../js/data.js?v=2"></script>
-  <script src="../js/calc.js?v=2"></script>
-  <script src="../js/app.js?v=2"></script>
+  <script src="../js/i18n.js?v=3"></script>
+  <script src="../js/data.js?v=3"></script>
+  <script src="../js/calc.js?v=3"></script>
+  <script src="../js/learn.js?v=3"></script>
+  <script src="../js/app.js?v=3"></script>
 </body>
 </html>

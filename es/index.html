@@ -43,7 +43,7 @@
   <meta name="apple-mobile-web-app-title" content="Galvanic">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/style.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=3">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('galv.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -55,7 +55,7 @@
       <img class="logo" src="../icons/favicon.svg" alt="" width="30" height="30">
       <div>
         <h1>Comprobador de corrosión galvánica</h1>
-        <p class="subtitle">Pares de metales distintos · serie en agua de mar ASTM G82 · v1.0</p>
+        <p class="subtitle">Pares de metales distintos · serie en agua de mar ASTM G82 · v1.1</p>
       </div>
     </div>
     <div class="toolbar">
@@ -127,7 +127,7 @@
     </form>
 
     <!-- ================= RESULTS ================= -->
-    <section class="results" aria-live="polite">
+    <section class="results">
       <div class="card hero" id="hero">
         <div class="hero-main">
           <div class="hero-label">Diferencia de potencial ΔE</div>
@@ -141,10 +141,39 @@
       <div class="card">
         <div class="card-head"><h2>Indicador de riesgo</h2><span class="badge" id="env-badge"></span></div>
         <div id="meter"></div>
-        <p class="risk-text" id="risk-text"></p>
+        <p class="risk-text" id="risk-text" aria-live="polite"></p>
+      </div>
+
+      <div class="card cell-card">
+        <div class="card-head"><h2>Véalo en acción</h2>
+          <span class="cell-ctl"><button type="button" class="btn" id="cell-play">Pausa</button><button type="button" class="btn" id="cell-replay">Repetir</button></span>
+        </div>
+        <div id="cell"></div>
+        <div class="cell-names" id="cell-names"></div>
+        <p class="cell-text" id="cell-text" aria-live="polite"></p>
+        <p class="cell-q">¿Y si cambia la unión?</p>
+        <div class="chips" id="cell-measures"></div>
+        <ul class="cell-key">
+          <li><i class="k-el"></i><span>Electrones, a través del metal</span></li>
+          <li><i class="k-ion"></i><span>Iones metálicos, salen del ánodo</span></li>
+          <li><i class="k-o2"></i><span>Oxígeno, se consume en el cátodo</span></li>
+          <li><i class="k-oh"></i><span>Iones hidróxido, se forman en el cátodo</span></li>
+        </ul>
+        <p class="card-note cell-note">Ilustración, no está a escala. El ritmo sigue a ΔE, la relación de áreas y el ambiente; no es una velocidad de corrosión.</p>
       </div>
 
       <div class="card issues" id="issues" hidden></div>
+
+      <div class="card" id="advice-card">
+        <h2>Recomendaciones</h2>
+        <ul class="advice" id="advice"></ul>
+      </div>
+
+      <div class="card" id="gallery-card">
+        <h2>Uniones reales y lo que enseñan</h2>
+        <p class="card-note gallery-note">Elija una para cargarla en el comprobador.</p>
+        <div class="gallery" id="gallery"></div>
+      </div>
 
       <div class="card">
         <div class="card-head">
@@ -160,9 +189,9 @@
         <div class="metrics" id="metrics"></div>
       </div>
 
-      <div class="card" id="advice-card">
-        <h2>Recomendaciones</h2>
-        <ul class="advice" id="advice"></ul>
+      <div class="card" id="quiz-card">
+        <h2>Cuestionario: ¿cuál se corroe?</h2>
+        <div class="quiz" id="quiz"></div>
       </div>
 
       <details class="card lib" id="lib-matrix">
@@ -187,6 +216,7 @@
 <li>un camino eléctrico (metálico) entre ellos,</li>
 <li>un electrolito continuo (agua de mar, condensación, depósitos húmedos) que moje a ambos.</li>
 </ol>
+<figure class="fig"><svg viewBox="0 0 600 190" aria-hidden="true"><rect class="f-wa" x="60" y="30" width="480" height="70"/><rect class="f-an" x="60" y="100" width="240" height="70"/><rect class="f-ca" x="300" y="100" width="240" height="70"/><path class="f-pit" d="M190 99C205 132 275 132 292 99Z"/><path class="f-ar" d="M180 150H410"/><path class="f-hd" d="M410 144l12 6-12 6Z"/><path class="f-ar" d="M400 65H190"/><path class="f-hd" d="M190 59l-12 6 12 6Z"/><text x="105" y="140" text-anchor="middle">1</text><text x="495" y="140" text-anchor="middle">1</text><text x="330" y="140" text-anchor="middle">2</text><text class="f-dk" x="330" y="54" text-anchor="middle">3</text></svg><figcaption>El circuito cerrado: (1) dos materiales con potenciales distintos, (2) electrones a través del metal, (3) iones a través del electrolito. El naranja es el ánodo y el azul el cátodo.</figcaption></figure>
 <h3>Serie galvánica, no la serie electroquímica</h3>
 <p>Los potenciales estándar de electrodo (serie electroquímica o FEM) se aplican a metales puros en disoluciones de sus propios iones con actividad unitaria, y clasifican el aluminio y el titanio como muy activos. En la práctica, sus películas pasivas de óxido los desplazan mucho hacia el lado noble. Una <b>serie galvánica</b>, en cambio, recoge potenciales de corrosión medidos de aleaciones reales en un entorno concreto. ASTM G82 explica cómo se construye esa serie y subraya que solo es válida para el entorno en que se midió. Esta herramienta usa la serie clásica en agua de mar en movimiento (LaQue, 1975), la más publicada y una referencia conservadora para otros entornos acuosos.</p>
 <p>Los aceros inoxidables aparecen dos veces: <b>pasivos</b> (superficies libres y aireadas) y <b>activos</b> (dentro de resquicios, bajo depósitos o en agua estancada con poco oxígeno). La misma aleación puede cambiar de papel en un par según dónde se encuentre.</p>
@@ -204,6 +234,7 @@
 <h3>Efecto de la relación de áreas</h3>
 <p>La conservación de la carga exige I<sub>a</sub> = I<sub>c</sub>. Si la reacción catódica está limitada por el aporte de oxígeno a la superficie del cátodo, la corriente galvánica es aproximadamente proporcional al área del cátodo, y la densidad de corriente anódica es</p>
 <p class="formula">i<sub>a</sub> ≈ i<sub>c</sub> · A<sub>c</sub> / A<sub>a</sub></p>
+<figure class="fig"><svg viewBox="0 0 600 170" aria-hidden="true"><rect class="f-wa" x="20" y="14" width="260" height="66"/><rect class="f-ca" x="20" y="80" width="260" height="70"/><rect class="f-an" x="132" y="80" width="36" height="70"/><path class="f-pit" d="M132 79C134 128 166 128 168 79Z"/><rect class="f-wa" x="320" y="14" width="260" height="66"/><rect class="f-an" x="320" y="80" width="260" height="70"/><rect class="f-ca" x="432" y="80" width="36" height="70"/><path class="f-pit" d="M380 79C392 90 420 90 432 79ZM468 79C480 90 508 90 520 79Z"/><path class="f-ar" d="M50 38Q100 34 138 62"/><path class="f-hd" d="M133 66l13 3-5-13Z"/><path class="f-ar" d="M250 38Q200 34 162 62"/><path class="f-hd" d="M167 66l-13 3 5-13Z"/><path class="f-ar" d="M440 60Q420 40 398 64"/><path class="f-hd" d="M392 60l0 13 11-7Z"/><path class="f-ar" d="M460 60Q480 40 502 64"/><path class="f-hd" d="M508 60l0 13-11-7Z"/><text x="60" y="122" text-anchor="middle">Ac</text><text class="f-dk" x="150" y="100" text-anchor="middle">Aa</text><text x="360" y="122" text-anchor="middle">Aa</text><text x="450" y="122" text-anchor="middle">Ac</text></svg><figcaption>Izquierda: un ánodo pequeño en un cátodo grande recibe toda la corriente y se consume en profundidad. Derecha: con un cátodo pequeño en un ánodo grande, el ataque es superficial y queda cerca de la unión.</figcaption></figure>
 <p>Un ánodo pequeño junto a un cátodo grande (remaches de acero en chapa de cobre) se corroe muy rápido; un ánodo grande con un cátodo pequeño (tornillos inoxidables en chapa de aluminio) sufre solo un ataque leve y repartido (Fontana, 1986; Francis, 2001). Por la misma razón es peligroso pintar solo el ánodo: cada defecto del recubrimiento se convierte en un ánodo diminuto frente a todo el cátodo.</p>
 <h3>Otros factores</h3>
 <ul>
@@ -252,7 +283,7 @@
 
   <dialog class="about" id="about" aria-labelledby="about-title">
     <form method="dialog"><button class="btn btn-icon about-close" title="Cerrar" aria-label="Cerrar">✕</button></form>
-    <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Comprobador de corrosión galvánica</h2><p>Versión 1.0 · por E. Tozlu</p></div></div>
+    <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Comprobador de corrosión galvánica</h2><p>Versión 1.1 · por E. Tozlu</p></div></div>
 <p>Una herramienta gratuita en el navegador para comprobar el riesgo de corrosión galvánica de dos materiales en contacto. Elija los materiales y el entorno: muestra la diferencia de potencial en la serie galvánica en agua de mar, qué material se corroe, un riesgo con código de colores que incluye el efecto de la relación de áreas, y recomendaciones. Todos los cálculos se hacen en su navegador.</p>
 <p>Los potenciales siguen la serie galvánica de ASTM G82 (según LaQue); los límites por entorno siguen la guía del índice anódico usada con MIL-STD-889. La sección de teoría y la lista de referencias explican el método.</p>
 <p>Hecho por E. Tozlu. Más herramientas y proyectos de ingeniería en <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
@@ -281,6 +312,7 @@
 <p>La relación de áreas sube el nivel un escalón (ánodo pequeño, cátodo grande) o lo baja (ánodo grande, cátodo pequeño). Si el miembro más negativo es un material pasivo muy estable (titanio, aleación C-276, platino, grafito), no se corroe y el nivel es Bajo; aun así puede atacar a otros metales.</p>
 <h3>Consejos</h3>
 <ul>
+<li><b>Véalo en acción</b> anima el par elegido. Pruebe los botones de debajo para ver qué cambia con aislamiento, sequedad o un recubrimiento.</li>
 <li>Haga clic en una barra del gráfico de la serie galvánica para elegir el material B; Mayús-clic para el A.</li>
 <li>La matriz de compatibilidad muestra cada par para el entorno y la relación de áreas actuales; haga clic en una celda para cargarlo.</li>
 <li><b>Copiar enlace</b> guarda el par y el entorno en un enlace.</li>
@@ -290,9 +322,10 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../js/i18n.js?v=2"></script>
-  <script src="../js/data.js?v=2"></script>
-  <script src="../js/calc.js?v=2"></script>
-  <script src="../js/app.js?v=2"></script>
+  <script src="../js/i18n.js?v=3"></script>
+  <script src="../js/data.js?v=3"></script>
+  <script src="../js/calc.js?v=3"></script>
+  <script src="../js/learn.js?v=3"></script>
+  <script src="../js/app.js?v=3"></script>
 </body>
 </html>

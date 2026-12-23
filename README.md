@@ -11,6 +11,12 @@ A browser-based tool to check the **galvanic (bimetallic) corrosion risk** of tw
 - Notes for **passive stainless steels** turning active in crevices, **CFRP / graphite** contact, **sacrificial anodes**, and very stable passive anodes (titanium, alloy C-276) that are not attacked themselves
 - **Recommendations**: isolation, sealing, which part to coat, material changes and cathodic protection
 
+To help you learn, not just look up:
+
+- **See it happen**: an animated corrosion cell for the chosen couple, with "what if" buttons (insulate, keep dry, coat the cathode, coat only the anode). It is an illustration, not a corrosion rate, and starts paused if your system asks for reduced motion
+- **Real joints and what they teach**: nine drawn examples, each with one lesson
+- **Quiz**: five couples, pick the metal that corrodes
+
 It also draws the **galvanic series chart** with the selected couple highlighted, a **compatibility matrix** of every pair for the chosen environment, a **material library**, a **Theory & explanations** section (electrochemistry, galvanic vs EMF series, mixed-potential theory, area effect, prevention) and a **reference list** of the standards and textbooks used.
 
 **9 application examples** (stainless bolts in an aluminium hull, aluminium rivets in CFRP, titanium fasteners in CFRP, copper to galvanized pipe, bronze propeller on a steel hull, zinc anode on steel, …). Available in **English, German, Dutch, Turkish and Spanish**, with light and dark themes. It can be installed to a phone's home screen, and every couple can be shared as a link.
@@ -67,6 +73,7 @@ The tests check the material data, ΔE and anode selection, that the result does
 |---|---|
 | `js/data.js` | Galvanic series, environments, area ratios, risk levels and examples |
 | `js/calc.js` | Couple assessment, notes, recommendations and compatibility matrix |
+| `js/learn.js` | Animated corrosion cell, real-joint gallery and quiz |
 | `js/i18n.js` | Translations (EN, DE, NL, TR, ES), Help, About, Theory and References texts |
 | `js/app.js` | User interface, charts, sharing and dialogs |
 | `css/style.css` | Styles (shared design with the other ehcrea calculators) |

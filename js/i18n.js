@@ -24,7 +24,7 @@
   const ROWS = [
     // ----- Page, toolbar -----
     ['Galvanic Corrosion Checker', 'Kontaktkorrosions-Prüfer', 'Galvanische-corrosiecheck', 'Galvanik Korozyon Kontrolü', 'Comprobador de corrosión galvánica'],
-    ['Dissimilar metal couples · ASTM G82 seawater series · v1.0', 'Paarungen unterschiedlicher Metalle · ASTM-G82-Meerwasserreihe · v1.0', 'Combinaties van ongelijke metalen · ASTM G82-zeewaterreeks · v1.0', 'Farklı metal çiftleri · ASTM G82 deniz suyu serisi · v1.0', 'Pares de metales distintos · serie en agua de mar ASTM G82 · v1.0'],
+    ['Dissimilar metal couples · ASTM G82 seawater series · v1.1', 'Paarungen unterschiedlicher Metalle · ASTM-G82-Meerwasserreihe · v1.1', 'Combinaties van ongelijke metalen · ASTM G82-zeewaterreeks · v1.1', 'Farklı metal çiftleri · ASTM G82 deniz suyu serisi · v1.1', 'Pares de metales distintos · serie en agua de mar ASTM G82 · v1.1'],
     ['Application example', 'Anwendungsbeispiel', 'Toepassingsvoorbeeld', 'Uygulama örneği', 'Ejemplo de aplicación'],
     ['Load application example…', 'Anwendungsbeispiel laden…', 'Toepassingsvoorbeeld laden…', 'Uygulama örneği yükle…', 'Cargar ejemplo de aplicación…'],
     ['Copy a link containing this couple', 'Link zu dieser Paarung kopieren', 'Link naar deze combinatie kopiëren', 'Bu çiftin bağlantısını kopyala', 'Copiar un enlace con este par'],
@@ -395,6 +395,252 @@
       'Geen speciale maatregelen tegen galvanische corrosie. De normale goede praktijk blijft gelden: vermijd spleten en stilstaand water.',
       'Galvanik korozyon için özel önlem gerekmez. Normal iyi uygulama yine geçerlidir: aralıklardan ve durgun sudan kaçının.',
       'No se necesitan medidas especiales contra la corrosión galvánica. Siguen valiendo las buenas prácticas: evite resquicios y agua estancada.'],
+    // ----- Animated cell, real joints, quiz (js/learn.js) -----
+    ['See it happen',
+      'So läuft es ab',
+      'Zo gebeurt het',
+      'Nasıl olduğunu görün',
+      'Véalo en acción'],
+    ['Pause',
+      'Pause',
+      'Pauze',
+      'Duraklat',
+      'Pausa'],
+    ['Play',
+      'Abspielen',
+      'Afspelen',
+      'Oynat',
+      'Reproducir'],
+    ['Replay',
+      'Neu starten',
+      'Opnieuw',
+      'Baştan oynat',
+      'Repetir'],
+    ['What if you change the joint?',
+      'Was passiert, wenn Sie die Verbindung ändern?',
+      'Wat als u de verbinding verandert?',
+      'Bağlantıyı değiştirirseniz ne olur?',
+      '¿Y si cambia la unión?'],
+    ['Bare contact',
+      'Blanker Kontakt',
+      'Blank contact',
+      'Çıplak temas',
+      'Contacto directo'],
+    ['Insulate the joint',
+      'Verbindung isolieren',
+      'Verbinding isoleren',
+      'Bağlantıyı yalıt',
+      'Aislar la unión'],
+    ['Keep it dry',
+      'Trocken halten',
+      'Droog houden',
+      'Kuru tut',
+      'Mantenerla seca'],
+    ['Coat the cathode',
+      'Kathode beschichten',
+      'Kathode coaten',
+      'Katodu kapla',
+      'Recubrir el cátodo'],
+    ['Coat only the anode',
+      'Nur die Anode beschichten',
+      'Alleen de anode coaten',
+      'Yalnızca anodu kapla',
+      'Recubrir solo el ánodo'],
+    ['Anode',
+      'Anode',
+      'Anode',
+      'Anot',
+      'Ánodo'],
+    ['Cathode',
+      'Kathode',
+      'Kathode',
+      'Katot',
+      'Cátodo'],
+    ['Electrons, through the metal',
+      'Elektronen, durch das Metall',
+      'Elektronen, door het metaal',
+      'Elektronlar, metalin içinden',
+      'Electrones, a través del metal'],
+    ['Metal ions, leaving the anode',
+      'Metallionen, verlassen die Anode',
+      'Metaalionen, verlaten de anode',
+      'Metal iyonları, anottan ayrılır',
+      'Iones metálicos, salen del ánodo'],
+    ['Oxygen, used up at the cathode',
+      'Sauerstoff, wird an der Kathode verbraucht',
+      'Zuurstof, verbruikt aan de kathode',
+      'Oksijen, katotta tüketilir',
+      'Oxígeno, se consume en el cátodo'],
+    ['Hydroxide ions, formed at the cathode',
+      'Hydroxidionen, entstehen an der Kathode',
+      'Hydroxide-ionen, gevormd aan de kathode',
+      'Hidroksit iyonları, katotta oluşur',
+      'Iones hidróxido, se forman en el cátodo'],
+    ['Illustration, not to scale. The pace follows ΔE, the area ratio and the environment; it is not a corrosion rate.',
+      'Darstellung, nicht maßstäblich. Das Tempo folgt ΔE, dem Flächenverhältnis und der Umgebung; es ist keine Korrosionsrate.',
+      'Illustratie, niet op schaal. Het tempo volgt ΔE, de oppervlakteverhouding en de omgeving; het is geen corrosiesnelheid.',
+      'Temsilî çizimdir, ölçekli değildir. Hız; ΔE, alan oranı ve ortama göre değişir, korozyon hızı değildir.',
+      'Ilustración, no está a escala. El ritmo sigue a ΔE, la relación de áreas y el ambiente; no es una velocidad de corrosión.'],
+    ['Both parts are the same material: there is no potential difference, so no galvanic current flows.',
+      'Beide Teile sind aus demselben Werkstoff: Es gibt keine Potentialdifferenz, also fließt kein galvanischer Strom.',
+      'Beide delen zijn van hetzelfde materiaal: er is geen potentiaalverschil, dus er loopt geen galvanische stroom.',
+      'İki parça da aynı malzemeden: potansiyel farkı olmadığı için galvanik akım akmaz.',
+      'Ambas piezas son del mismo material: no hay diferencia de potencial, así que no circula corriente galvánica.'],
+    ['The insulator cuts the metallic path. Electrons cannot reach {C}, so the galvanic cell stops. Make sure no bolt or bracket bypasses it.',
+      'Der Isolator unterbricht den metallischen Weg. Elektronen erreichen die Kathode ({C}) nicht mehr, das galvanische Element steht still. Achten Sie darauf, dass keine Schraube und kein Halter die Isolierung überbrückt.',
+      'De isolator onderbreekt het metallische pad. Elektronen bereiken de kathode ({C}) niet meer, dus de galvanische cel stopt. Zorg dat geen bout of beugel de isolatie overbrugt.',
+      'Yalıtkan, metal yolu keser. Elektronlar katoda ({C}) ulaşamaz ve galvanik hücre durur. Hiçbir cıvata veya braketin yalıtımı atlamadığından emin olun.',
+      'El aislante corta el camino metálico. Los electrones no llegan al cátodo ({C}) y la celda galvánica se detiene. Compruebe que ningún tornillo ni soporte lo puentee.'],
+    ['Without water there is no path for ions, so the galvanic cell stops. It starts again as soon as the joint gets wet.',
+      'Ohne Wasser gibt es keinen Weg für Ionen, das galvanische Element steht still. Sobald die Verbindung nass wird, läuft es wieder an.',
+      'Zonder water is er geen pad voor ionen, dus de galvanische cel stopt. Zodra de verbinding nat wordt, begint het opnieuw.',
+      'Su olmadan iyonların geçebileceği bir yol yoktur, galvanik hücre durur. Bağlantı ıslanır ıslanmaz yeniden başlar.',
+      'Sin agua no hay camino para los iones y la celda galvánica se detiene. Vuelve a empezar en cuanto la unión se moja.'],
+    ['{A} does not dissolve: it is noble or covered by a stable oxide film. Only a very small current flows.',
+      '{A}: löst sich nicht auf, da der Werkstoff edel oder durch einen stabilen Oxidfilm geschützt ist. Es fließt nur ein sehr kleiner Strom.',
+      '{A}: lost niet op, want het materiaal is edel of bedekt met een stabiele oxidefilm. Er loopt maar een zeer kleine stroom.',
+      '{A}: çözünmez, çünkü soydur veya kararlı bir oksit filmiyle kaplıdır. Yalnızca çok küçük bir akım akar.',
+      '{A}: no se disuelve, porque es noble o está cubierto por una película de óxido estable. Solo circula una corriente muy pequeña.'],
+    ['With {C} coated, oxygen reaches almost no cathode surface. The current drops to what small defects in the coating let through.',
+      'Ist die Kathode ({C}) beschichtet, erreicht der Sauerstoff kaum noch Kathodenfläche. Es fließt nur noch der Strom, den kleine Fehlstellen in der Beschichtung durchlassen.',
+      'Met een gecoate kathode ({C}) bereikt zuurstof bijna geen kathodeoppervlak meer. Er loopt alleen nog de stroom die kleine defecten in de coating doorlaten.',
+      'Katot ({C}) kaplandığında oksijen katot yüzeyine neredeyse hiç ulaşamaz. Akım, kaplamadaki küçük kusurların geçirdiği kadar kalır.',
+      'Con el cátodo ({C}) recubierto, el oxígeno casi no alcanza su superficie. La corriente baja a la que dejan pasar los pequeños defectos del recubrimiento.'],
+    ['A common mistake. All of {C} still drives the current, now into one scratch in the coating of {A}. The attack there is fast and deep.',
+      'Ein häufiger Fehler. Die gesamte Kathode ({C}) treibt weiterhin den Strom, jetzt in einen einzigen Kratzer in der Beschichtung der Anode ({A}). Dort geht der Angriff schnell und tief.',
+      'Een veelgemaakte fout. De hele kathode ({C}) drijft nog steeds de stroom, nu naar één kras in de coating van de anode ({A}). Daar gaat de aantasting snel en diep.',
+      'Sık yapılan bir hata. Katodun ({C}) tamamı akımı sürdürür; akım artık anot ({A}) kaplamasındaki tek bir çiziğe yönelir. Oradaki saldırı hızlı ve derindir.',
+      'Un error habitual. Todo el cátodo ({C}) sigue impulsando la corriente, ahora hacia un solo arañazo en el recubrimiento del ánodo ({A}). Allí el ataque es rápido y profundo.'],
+    ['The two potentials are almost equal, so there is hardly any driving force.',
+      'Die beiden Potentiale sind fast gleich, es gibt also kaum eine treibende Kraft.',
+      'De twee potentialen zijn bijna gelijk, dus er is nauwelijks een drijvende kracht.',
+      'İki potansiyel neredeyse eşittir, bu yüzden itici kuvvet yok denecek kadar azdır.',
+      'Los dos potenciales son casi iguales, así que apenas hay fuerza impulsora.'],
+    ['Electrons leave {A} and flow through the contact to {C}, where oxygen uses them up. The water closes the circuit, and the anode dissolves next to the joint.',
+      'Elektronen verlassen die Anode ({A}) und fließen durch den Kontakt zur Kathode ({C}), wo Sauerstoff sie verbraucht. Das Wasser schließt den Stromkreis, und die Anode löst sich neben der Verbindung auf.',
+      'Elektronen verlaten de anode ({A}) en stromen via het contact naar de kathode ({C}), waar zuurstof ze verbruikt. Het water sluit de kring en de anode lost naast de verbinding op.',
+      'Elektronlar anottan ({A}) ayrılır ve temas üzerinden katoda ({C}) akar; orada oksijen onları tüketir. Su devreyi tamamlar ve anot, bağlantının yanında çözünür.',
+      'Los electrones salen del ánodo ({A}) y pasan por el contacto al cátodo ({C}), donde el oxígeno los consume. El agua cierra el circuito y el ánodo se disuelve junto a la unión.'],
+    ['Real joints and what they teach',
+      'Verbindungen aus der Praxis und was sie lehren',
+      'Verbindingen uit de praktijk en wat ze leren',
+      'Gerçek bağlantılar ve öğrettikleri',
+      'Uniones reales y lo que enseñan'],
+    ['Pick one to load it into the checker.',
+      'Wählen Sie eine aus, um sie in den Prüfer zu laden.',
+      'Kies er een om die in de checker te laden.',
+      'Araca yüklemek için birini seçin.',
+      'Elija una para cargarla en el comprobador.'],
+    ['A small cathode limits the current, but in seawater the aluminium around each hole still suffers. Isolate the bolts.',
+      'Eine kleine Kathode begrenzt den Strom, doch in Meerwasser leidet das Aluminium rund um jede Bohrung trotzdem. Isolieren Sie die Schrauben.',
+      'Een kleine kathode beperkt de stroom, maar in zeewater lijdt het aluminium rond elk gat toch. Isoleer de bouten.',
+      'Küçük katot akımı sınırlar, ancak deniz suyunda her deliğin çevresindeki alüminyum yine de zarar görür. Cıvataları yalıtın.',
+      'Un cátodo pequeño limita la corriente, pero en agua de mar el aluminio alrededor de cada agujero sufre igualmente. Aísle los tornillos.'],
+    ['The worst combination: tiny anodes in a large, very noble cathode. The rivets go first.',
+      'Die schlechteste Kombination: winzige Anoden in einer großen, sehr edlen Kathode. Die Niete versagen zuerst.',
+      'De slechtste combinatie: piepkleine anodes in een grote, zeer edele kathode. De klinknagels gaan eerst.',
+      'En kötü birleşim: büyük ve çok soy bir katot içinde minik anotlar. Önce perçinler gider.',
+      'La peor combinación: ánodos diminutos en un cátodo grande y muy noble. Los remaches caen primero.'],
+    ['Titanium is protected by its oxide film, which is why it is used to fasten carbon fibre in aircraft.',
+      'Titan ist durch seinen Oxidfilm geschützt. Deshalb verbindet man damit Kohlefaserteile im Flugzeugbau.',
+      'Titanium wordt beschermd door zijn oxidefilm. Daarom wordt het in vliegtuigen gebruikt om koolstofvezel te bevestigen.',
+      'Titanyumu oksit filmi korur. Uçaklarda karbon fiberi bağlamak için bu yüzden kullanılır.',
+      'Al titanio lo protege su película de óxido; por eso se usa para fijar fibra de carbono en los aviones.'],
+    ['The zinc layer goes first, then the steel below it. An insulating (dielectric) union breaks the circuit.',
+      'Zuerst geht die Zinkschicht, dann der Stahl darunter. Eine isolierende (dielektrische) Verschraubung unterbricht den Stromkreis.',
+      'Eerst gaat de zinklaag, daarna het staal eronder. Een isolerende (diëlektrische) koppeling onderbreekt de kring.',
+      'Önce çinko tabakası, sonra altındaki çelik gider. Yalıtkan (dielektrik) bir rakor devreyi keser.',
+      'Primero desaparece la capa de zinc y luego el acero de debajo. Una unión aislante (dieléctrica) corta el circuito.'],
+    ['The steel hull is the anode. Zinc or aluminium anodes near the propeller take over that role.',
+      'Der Stahlrumpf ist die Anode. Zink- oder Aluminiumanoden nahe dem Propeller übernehmen diese Rolle.',
+      'De stalen romp is de anode. Zink- of aluminiumanodes bij de schroef nemen die rol over.',
+      'Çelik gövde anottur. Pervanenin yakınındaki çinko veya alüminyum anotlar bu görevi üstlenir.',
+      'El casco de acero es el ánodo. Los ánodos de zinc o aluminio cerca de la hélice asumen ese papel.'],
+    ['Galvanic corrosion put to work: the zinc is meant to dissolve, so that the steel does not.',
+      'Kontaktkorrosion als Nutzen: Das Zink soll sich auflösen, damit der Stahl es nicht tut.',
+      'Galvanische corrosie nuttig gebruikt: het zink moet oplossen, zodat het staal dat niet doet.',
+      'Galvanik korozyonun işe yarayan hâli: çelik çözünmesin diye çinkonun çözünmesi istenir.',
+      'La corrosión galvánica puesta a trabajar: el zinc debe disolverse para que el acero no lo haga.'],
+    ['Close neighbours in the series, so hardly any driving force. Crevices are the bigger worry here.',
+      'Nahe Nachbarn in der Spannungsreihe, also kaum treibende Kraft. Spalte sind hier das größere Problem.',
+      'Naaste buren in de reeks, dus nauwelijks drijvende kracht. Spleten zijn hier de grotere zorg.',
+      'Seride yakın komşular, bu yüzden itici kuvvet çok azdır. Burada asıl sorun aralıklardır.',
+      'Vecinos cercanos en la serie, así que apenas hay fuerza impulsora. Aquí preocupan más los resquicios.'],
+    ['Dry air keeps this joint healthy. If condensation is possible, use tin or nickel plating and joint compound.',
+      'Trockene Luft hält diese Verbindung gesund. Ist Kondensation möglich, helfen Verzinnen oder Vernickeln und Kontaktpaste.',
+      'Droge lucht houdt deze verbinding gezond. Is condensatie mogelijk, gebruik dan een tin- of nikkellaag en contactpasta.',
+      'Kuru hava bu bağlantıyı sağlam tutar. Yoğuşma olabilecekse kalay veya nikel kaplama ve kontak macunu kullanın.',
+      'El aire seco mantiene sana esta unión. Si puede haber condensación, use estañado o niquelado y pasta de contacto.'],
+    ['Small steel bolts face a large noble flange, so they waste away first. Choose bolts slightly more noble than the flange.',
+      'Kleine Stahlschrauben stehen einem großen, edlen Flansch gegenüber und zehren sich zuerst auf. Wählen Sie Schrauben, die etwas edler sind als der Flansch.',
+      'Kleine stalen bouten staan tegenover een grote, edele flens en teren als eerste weg. Kies bouten die iets edeler zijn dan de flens.',
+      'Küçük çelik cıvatalar büyük ve soy bir flanşla karşı karşıyadır, bu yüzden önce onlar erir. Flanştan biraz daha soy cıvatalar seçin.',
+      'Los pequeños tornillos de acero se enfrentan a una brida grande y noble, así que se consumen primero. Elija tornillos algo más nobles que la brida.'],
+    ['Quiz: which one corrodes?',
+      'Quiz: Welches Metall korrodiert?',
+      'Quiz: welk metaal corrodeert?',
+      'Test: hangisi korozyona uğrar?',
+      'Cuestionario: ¿cuál se corroe?'],
+    ['Five couples in bare contact in seawater. Pick the metal that is attacked.',
+      'Fünf Paarungen in blankem Kontakt in Meerwasser. Wählen Sie das Metall, das angegriffen wird.',
+      'Vijf combinaties in blank contact in zeewater. Kies het metaal dat wordt aangetast.',
+      'Deniz suyunda çıplak temas hâlinde beş çift. Saldırıya uğrayan metali seçin.',
+      'Cinco pares en contacto directo en agua de mar. Elija el metal atacado.'],
+    ['Start the quiz',
+      'Quiz starten',
+      'Start de quiz',
+      'Teste başla',
+      'Empezar'],
+    ['You got {n} of {m} right.',
+      '{n} von {m} richtig.',
+      '{n} van de {m} goed.',
+      '{m} sorudan {n} doğru.',
+      '{n} de {m} correctas.'],
+    ['Tip: in the galvanic series chart, the metal further to the left is the one that corrodes.',
+      'Tipp: Im Diagramm der Spannungsreihe korrodiert das Metall, das weiter links liegt.',
+      'Tip: in de grafiek van de galvanische reeks corrodeert het metaal dat verder naar links ligt.',
+      'İpucu: galvanik seri grafiğinde daha solda kalan metal korozyona uğrar.',
+      'Consejo: en el gráfico de la serie galvánica se corroe el metal situado más a la izquierda.'],
+    ['Play again',
+      'Noch einmal',
+      'Nog een keer',
+      'Yeniden oyna',
+      'Jugar otra vez'],
+    ['Question {n} of {m}',
+      'Frage {n} von {m}',
+      'Vraag {n} van {m}',
+      'Soru {n} / {m}',
+      'Pregunta {n} de {m}'],
+    ['Right.',
+      'Richtig.',
+      'Goed.',
+      'Doğru.',
+      'Correcto.'],
+    ['Not quite.',
+      'Nicht ganz.',
+      'Niet helemaal.',
+      'Tam değil.',
+      'No exactamente.'],
+    ['{A} corrodes: it is {v} more negative than {C}.',
+      'Es korrodiert: {A}. Das Potential liegt {v} unter dem von: {C}.',
+      'Dit corrodeert: {A}. De potentiaal ligt {v} lager dan die van: {C}.',
+      'Korozyona uğrayan: {A}. Potansiyeli, {C} malzemesininkinden {v} daha negatiftir.',
+      'Se corroe: {A}. Su potencial es {v} más negativo que el de: {C}.'],
+    ['Next',
+      'Weiter',
+      'Volgende',
+      'Sonraki',
+      'Siguiente'],
+    ['See your score',
+      'Ergebnis ansehen',
+      'Bekijk uw score',
+      'Sonucu gör',
+      'Ver resultado'],
+    ['Show in the checker',
+      'Im Prüfer zeigen',
+      'Toon in de checker',
+      'Araçta göster',
+      'Ver en el comprobador'],
   ];
 
   // Blocks with inline markup, translated as a whole (static, trusted content).
@@ -407,31 +653,31 @@
 
   const HTML = {
     about: {
-      en: head('Galvanic Corrosion Checker', 'Version 1.0 · by E. Tozlu') + `<p>A free, browser-based tool to check the galvanic corrosion risk of two materials in contact. Pick the materials and the environment: it shows the potential difference in the seawater galvanic series, which material corrodes, and a colour-coded risk with the effect of the area ratio, plus recommendations. All calculations run in your browser.</p>
+      en: head('Galvanic Corrosion Checker', 'Version 1.1 · by E. Tozlu') + `<p>A free, browser-based tool to check the galvanic corrosion risk of two materials in contact. Pick the materials and the environment: it shows the potential difference in the seawater galvanic series, which material corrodes, and a colour-coded risk with the effect of the area ratio, plus recommendations. All calculations run in your browser.</p>
 <p>Potentials follow the galvanic series of ASTM G82 (after LaQue); the environment limits follow the anodic-index guidance used with MIL-STD-889. The Theory section and the reference list explain the method.</p>
 <p>Made by E. Tozlu. More engineering tools and projects at ${ehcrea}.</p>
 <p>Open source under the ${lic('MIT License')}; the source code is on ${gh}.</p>
 <div class="about-support"><p><strong>Found it useful?</strong> This checker is free for everyone and I keep building new engineering tools in my spare time. If it saved you from a corroded joint or helped you learn, you can support its development on Patreon. Thank you!</p>${PATREON}Support me on Patreon</a></div>
 <p class="about-meta">Results are screening guidance. Confirm critical joints by testing in the real electrolyte or with a corrosion specialist.</p>`,
-      de: head('Kontaktkorrosions-Prüfer', 'Version 1.0 · von E. Tozlu') + `<p>Ein kostenloses Werkzeug im Browser, das das Risiko der Kontaktkorrosion (galvanischen Korrosion) zweier sich berührender Werkstoffe prüft. Werkstoffe und Umgebung wählen: es zeigt die Potentialdifferenz in der galvanischen Spannungsreihe in Meerwasser, welcher Werkstoff korrodiert, ein farbcodiertes Risiko mit dem Einfluss des Flächenverhältnisses und Empfehlungen. Alle Berechnungen laufen in Ihrem Browser.</p>
+      de: head('Kontaktkorrosions-Prüfer', 'Version 1.1 · von E. Tozlu') + `<p>Ein kostenloses Werkzeug im Browser, das das Risiko der Kontaktkorrosion (galvanischen Korrosion) zweier sich berührender Werkstoffe prüft. Werkstoffe und Umgebung wählen: es zeigt die Potentialdifferenz in der galvanischen Spannungsreihe in Meerwasser, welcher Werkstoff korrodiert, ein farbcodiertes Risiko mit dem Einfluss des Flächenverhältnisses und Empfehlungen. Alle Berechnungen laufen in Ihrem Browser.</p>
 <p>Die Potentiale folgen der galvanischen Spannungsreihe aus ASTM G82 (nach LaQue); die Grenzwerte der Umgebungen folgen der Anodic-Index-Richtlinie, wie sie mit MIL-STD-889 verwendet wird. Der Theorieteil und das Literaturverzeichnis erklären die Methode.</p>
 <p>Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge und Projekte auf ${ehcrea}.</p>
 <p>Open Source unter der ${lic('MIT-Lizenz')}; der Quellcode liegt auf ${gh}.</p>
 <div class="about-support"><p><strong>Hilfreich?</strong> Dieser Prüfer ist für alle kostenlos, und ich entwickle in meiner Freizeit neue Ingenieurwerkzeuge. Wenn er Ihnen eine korrodierte Verbindung erspart oder beim Lernen geholfen hat, können Sie die Entwicklung auf Patreon unterstützen. Danke!</p>${PATREON}Unterstütze mich auf Patreon</a></div>
 <p class="about-meta">Die Ergebnisse sind eine Ersteinschätzung. Kritische Verbindungen durch Versuche im realen Elektrolyten oder mit einem Korrosionsfachmann bestätigen.</p>`,
-      nl: head('Galvanische-corrosiecheck', 'Versie 1.0 · door E. Tozlu') + `<p>Een gratis tool in de browser die het risico op galvanische corrosie van twee materialen die elkaar raken controleert. Kies de materialen en de omgeving: de tool toont het potentiaalverschil in de galvanische reeks in zeewater, welk materiaal corrodeert, een risico met kleurcode inclusief het effect van de oppervlakteverhouding, en aanbevelingen. Alle berekeningen draaien in uw browser.</p>
+      nl: head('Galvanische-corrosiecheck', 'Versie 1.1 · door E. Tozlu') + `<p>Een gratis tool in de browser die het risico op galvanische corrosie van twee materialen die elkaar raken controleert. Kies de materialen en de omgeving: de tool toont het potentiaalverschil in de galvanische reeks in zeewater, welk materiaal corrodeert, een risico met kleurcode inclusief het effect van de oppervlakteverhouding, en aanbevelingen. Alle berekeningen draaien in uw browser.</p>
 <p>De potentialen volgen de galvanische reeks van ASTM G82 (naar LaQue); de grenzen per omgeving volgen de anodische-indexrichtlijn die met MIL-STD-889 wordt gebruikt. Het theoriedeel en de literatuurlijst lichten de methode toe.</p>
 <p>Gemaakt door E. Tozlu. Meer engineeringtools en projecten op ${ehcrea}.</p>
 <p>Open source onder de ${lic('MIT-licentie')}; de broncode staat op ${gh}.</p>
 <div class="about-support"><p><strong>Nuttig gevonden?</strong> Deze check is gratis voor iedereen en ik bouw in mijn vrije tijd nieuwe engineeringtools. Heeft hij u een gecorrodeerde verbinding bespaard of geholpen bij het leren, dan kunt u de ontwikkeling steunen via Patreon. Dank u!</p>${PATREON}Steun mij op Patreon</a></div>
 <p class="about-meta">De resultaten zijn een eerste beoordeling. Bevestig kritische verbindingen met proeven in de echte elektrolyt of met een corrosiespecialist.</p>`,
-      tr: head('Galvanik Korozyon Kontrolü', 'Sürüm 1.0 · E. Tozlu') + `<p>Birbirine temas eden iki malzemenin galvanik korozyon riskini kontrol eden, tarayıcıda çalışan ücretsiz bir araç. Malzemeleri ve ortamı seçin: deniz suyu galvanik serisindeki potansiyel farkını, hangi malzemenin korozyona uğrayacağını, alan oranının etkisiyle renk kodlu riski ve önerileri gösterir. Tüm hesaplamalar tarayıcınızda yapılır.</p>
+      tr: head('Galvanik Korozyon Kontrolü', 'Sürüm 1.1 · E. Tozlu') + `<p>Birbirine temas eden iki malzemenin galvanik korozyon riskini kontrol eden, tarayıcıda çalışan ücretsiz bir araç. Malzemeleri ve ortamı seçin: deniz suyu galvanik serisindeki potansiyel farkını, hangi malzemenin korozyona uğrayacağını, alan oranının etkisiyle renk kodlu riski ve önerileri gösterir. Tüm hesaplamalar tarayıcınızda yapılır.</p>
 <p>Potansiyeller ASTM G82 galvanik serisine (LaQue'ye göre) dayanır; ortam sınırları MIL-STD-889 ile kullanılan anodik indeks kılavuzunu izler. Yöntem, Teori bölümünde ve kaynak listesinde açıklanmıştır.</p>
 <p>E. Tozlu tarafından hazırlanmıştır. Diğer mühendislik araçları ve projeler: ${ehcrea}.</p>
 <p>${lic('MIT Lisansı')} ile açık kaynaklıdır; kaynak kodu ${gh} üzerindedir.</p>
 <div class="about-support"><p><strong>İşinize yaradı mı?</strong> Bu araç herkes için ücretsizdir ve boş zamanlarımda yeni mühendislik araçları geliştiriyorum. Sizi korozyona uğramış bir bağlantıdan kurtardıysa veya öğrenmenize yardımcı olduysa, gelişimini Patreon üzerinden destekleyebilirsiniz. Teşekkürler!</p>${PATREON}Patreon'da destek ol</a></div>
 <p class="about-meta">Sonuçlar ön değerlendirme niteliğindedir. Kritik bağlantıları gerçek elektrolitte test ederek veya bir korozyon uzmanıyla doğrulayın.</p>`,
-      es: head('Comprobador de corrosión galvánica', 'Versión 1.0 · por E. Tozlu') + `<p>Una herramienta gratuita en el navegador para comprobar el riesgo de corrosión galvánica de dos materiales en contacto. Elija los materiales y el entorno: muestra la diferencia de potencial en la serie galvánica en agua de mar, qué material se corroe, un riesgo con código de colores que incluye el efecto de la relación de áreas, y recomendaciones. Todos los cálculos se hacen en su navegador.</p>
+      es: head('Comprobador de corrosión galvánica', 'Versión 1.1 · por E. Tozlu') + `<p>Una herramienta gratuita en el navegador para comprobar el riesgo de corrosión galvánica de dos materiales en contacto. Elija los materiales y el entorno: muestra la diferencia de potencial en la serie galvánica en agua de mar, qué material se corroe, un riesgo con código de colores que incluye el efecto de la relación de áreas, y recomendaciones. Todos los cálculos se hacen en su navegador.</p>
 <p>Los potenciales siguen la serie galvánica de ASTM G82 (según LaQue); los límites por entorno siguen la guía del índice anódico usada con MIL-STD-889. La sección de teoría y la lista de referencias explican el método.</p>
 <p>Hecho por E. Tozlu. Más herramientas y proyectos de ingeniería en ${ehcrea}.</p>
 <p>Código abierto bajo la ${lic('Licencia MIT')}; el código fuente está en ${gh}.</p>
@@ -458,6 +704,7 @@
 <p>The area ratio moves the level one step up (small anode, large cathode) or down (large anode, small cathode). If the more negative member is a very stable passive material (titanium, alloy C-276, platinum, graphite) it does not corrode itself, so the level is Low; it can still attack other metals.</p>
 <h3>Tips</h3>
 <ul>
+<li><b>See it happen</b> animates the couple you chose. Try the buttons below it to see what insulation, dryness or a coating changes.</li>
 <li>Click a bar in the galvanic series chart to pick material B, Shift-click to pick A.</li>
 <li>The compatibility matrix shows every pair for the current environment and area ratio; click a cell to load it.</li>
 <li><b>Copy link</b> stores the couple and environment in a link.</li>
@@ -481,6 +728,7 @@
 <p>Das Flächenverhältnis verschiebt die Stufe um eins nach oben (kleine Anode, große Kathode) oder nach unten (große Anode, kleine Kathode). Ist der negativere Partner ein sehr stabil passiver Werkstoff (Titan, Legierung C-276, Platin, Graphit), korrodiert er selbst nicht und die Stufe ist Gering; andere Metalle kann er trotzdem angreifen.</p>
 <h3>Tipps</h3>
 <ul>
+<li><b>So läuft es ab</b> zeigt die gewählte Paarung als Animation. Die Schaltflächen darunter zeigen, was Isolierung, Trockenheit oder eine Beschichtung ändert.</li>
 <li>Balken im Diagramm der Spannungsreihe anklicken, um Werkstoff B zu wählen, Umschalt-Klick für A.</li>
 <li>Die Verträglichkeitsmatrix zeigt jede Paarung für die aktuelle Umgebung und das Flächenverhältnis; Zelle anklicken, um sie zu laden.</li>
 <li><b>Link kopieren</b> speichert Paarung und Umgebung in einem Link.</li>
@@ -504,6 +752,7 @@
 <p>De oppervlakteverhouding verschuift het niveau één stap omhoog (kleine anode, grote kathode) of omlaag (grote anode, kleine kathode). Is het negatievere lid een zeer stabiel passief materiaal (titaan, legering C-276, platina, grafiet), dan corrodeert het zelf niet en is het niveau Laag; andere metalen kan het nog steeds aantasten.</p>
 <h3>Tips</h3>
 <ul>
+<li><b>Zo gebeurt het</b> toont de gekozen combinatie als animatie. Met de knoppen eronder ziet u wat isolatie, droogte of een coating verandert.</li>
 <li>Klik op een balk in de grafiek van de galvanische reeks om materiaal B te kiezen, Shift-klik voor A.</li>
 <li>De compatibiliteitsmatrix toont elke combinatie voor de huidige omgeving en oppervlakteverhouding; klik op een cel om die te laden.</li>
 <li><b>Link kopiëren</b> slaat de combinatie en omgeving op in een link.</li>
@@ -527,6 +776,7 @@
 <p>Alan oranı seviyeyi bir basamak yukarı (küçük anot, büyük katot) veya aşağı (büyük anot, küçük katot) kaydırır. Daha negatif olan taraf çok kararlı pasif bir malzemeyse (titanyum, C-276 alaşımı, platin, grafit) kendisi korozyona uğramaz ve seviye Düşük olur; yine de diğer metallere zarar verebilir.</p>
 <h3>İpuçları</h3>
 <ul>
+<li><b>Nasıl olduğunu görün</b> bölümü seçtiğiniz çifti canlandırır. Altındaki düğmelerle yalıtımın, kuruluğun veya kaplamanın neyi değiştirdiğini deneyin.</li>
 <li>Malzeme B'yi seçmek için galvanik seri grafiğindeki bir çubuğa tıklayın, A için Shift-tıklayın.</li>
 <li>Uyumluluk matrisi, mevcut ortam ve alan oranı için tüm çiftleri gösterir; yüklemek için bir hücreye tıklayın.</li>
 <li><b>Bağlantıyı kopyala</b>, çifti ve ortamı bir bağlantıda saklar.</li>
@@ -550,6 +800,7 @@
 <p>La relación de áreas sube el nivel un escalón (ánodo pequeño, cátodo grande) o lo baja (ánodo grande, cátodo pequeño). Si el miembro más negativo es un material pasivo muy estable (titanio, aleación C-276, platino, grafito), no se corroe y el nivel es Bajo; aun así puede atacar a otros metales.</p>
 <h3>Consejos</h3>
 <ul>
+<li><b>Véalo en acción</b> anima el par elegido. Pruebe los botones de debajo para ver qué cambia con aislamiento, sequedad o un recubrimiento.</li>
 <li>Haga clic en una barra del gráfico de la serie galvánica para elegir el material B; Mayús-clic para el A.</li>
 <li>La matriz de compatibilidad muestra cada par para el entorno y la relación de áreas actuales; haga clic en una celda para cargarlo.</li>
 <li><b>Copiar enlace</b> guarda el par y el entorno en un enlace.</li>
@@ -803,6 +1054,36 @@
   Object.keys(LANGS).forEach((l, i) => {
     HTML.refs[l] = '<ol class="refs">\n' + REFS.map(([c, use]) => `<li>${c} <span class="ref-use">${use[i]}</span></li>`).join('\n') + '\n</ol>';
   });
+
+  // Figures in the theory section: no words inside the drawings, translated captions below them.
+  const ARROW = (d, head) => `<path class="f-ar" d="${d}"/><path class="f-hd" d="${head}"/>`;
+  const FIG = {
+    circuit: `<svg viewBox="0 0 600 190" aria-hidden="true"><rect class="f-wa" x="60" y="30" width="480" height="70"/><rect class="f-an" x="60" y="100" width="240" height="70"/><rect class="f-ca" x="300" y="100" width="240" height="70"/><path class="f-pit" d="M190 99C205 132 275 132 292 99Z"/>${ARROW('M180 150H410', 'M410 144l12 6-12 6Z')}${ARROW('M400 65H190', 'M190 59l-12 6 12 6Z')}<text x="105" y="140" text-anchor="middle">1</text><text x="495" y="140" text-anchor="middle">1</text><text x="330" y="140" text-anchor="middle">2</text><text class="f-dk" x="330" y="54" text-anchor="middle">3</text></svg>`,
+    area: `<svg viewBox="0 0 600 170" aria-hidden="true"><rect class="f-wa" x="20" y="14" width="260" height="66"/><rect class="f-ca" x="20" y="80" width="260" height="70"/><rect class="f-an" x="132" y="80" width="36" height="70"/><path class="f-pit" d="M132 79C134 128 166 128 168 79Z"/><rect class="f-wa" x="320" y="14" width="260" height="66"/><rect class="f-an" x="320" y="80" width="260" height="70"/><rect class="f-ca" x="432" y="80" width="36" height="70"/><path class="f-pit" d="M380 79C392 90 420 90 432 79ZM468 79C480 90 508 90 520 79Z"/>${ARROW('M50 38Q100 34 138 62', 'M133 66l13 3-5-13Z')}${ARROW('M250 38Q200 34 162 62', 'M167 66l-13 3 5-13Z')}${ARROW('M440 60Q420 40 398 64', 'M392 60l0 13 11-7Z')}${ARROW('M460 60Q480 40 502 64', 'M508 60l0 13-11-7Z')}<text x="60" y="122" text-anchor="middle">Ac</text><text class="f-dk" x="150" y="100" text-anchor="middle">Aa</text><text x="360" y="122" text-anchor="middle">Aa</text><text x="450" y="122" text-anchor="middle">Ac</text></svg>`,
+  };
+  const CAPTION = {
+    circuit: {
+      en: 'The closed circuit: (1) two materials with different potentials, (2) electrons through the metal, (3) ions through the electrolyte. Orange is the anode, blue the cathode.',
+      de: 'Der geschlossene Stromkreis: (1) zwei Werkstoffe mit unterschiedlichem Potential, (2) Elektronen durch das Metall, (3) Ionen durch den Elektrolyten. Orange ist die Anode, blau die Kathode.',
+      nl: 'De gesloten kring: (1) twee materialen met een verschillende potentiaal, (2) elektronen door het metaal, (3) ionen door de elektrolyt. Oranje is de anode, blauw de kathode.',
+      tr: 'Kapalı devre: (1) potansiyelleri farklı iki malzeme, (2) metalden geçen elektronlar, (3) elektrolitten geçen iyonlar. Turuncu anot, mavi katottur.',
+      es: 'El circuito cerrado: (1) dos materiales con potenciales distintos, (2) electrones a través del metal, (3) iones a través del electrolito. El naranja es el ánodo y el azul el cátodo.',
+    },
+    area: {
+      en: 'Left: a small anode in a large cathode takes the whole current and is eaten away deeply. Right: with a small cathode in a large anode, the attack is shallow and stays close to the joint.',
+      de: 'Links: Eine kleine Anode in einer großen Kathode nimmt den gesamten Strom auf und wird tief abgetragen. Rechts: Bei einer kleinen Kathode in einer großen Anode bleibt der Angriff flach und nahe der Verbindung.',
+      nl: 'Links: een kleine anode in een grote kathode neemt de hele stroom op en wordt diep aangetast. Rechts: bij een kleine kathode in een grote anode blijft de aantasting ondiep en dicht bij de verbinding.',
+      tr: 'Solda: büyük bir katot içindeki küçük anot tüm akımı alır ve derin biçimde aşınır. Sağda: büyük bir anot içindeki küçük katotta saldırı sığdır ve bağlantının yakınında kalır.',
+      es: 'Izquierda: un ánodo pequeño en un cátodo grande recibe toda la corriente y se consume en profundidad. Derecha: con un cátodo pequeño en un ánodo grande, el ataque es superficial y queda cerca de la unión.',
+    },
+  };
+  for (const l of Object.keys(LANGS)) {
+    const figure = (k) => `\n<figure class="fig">${FIG[k]}<figcaption>${CAPTION[k][l]}</figcaption></figure>`;
+    let n = 0;
+    HTML.theory[l] = HTML.theory[l]
+      .replace('</ol>', () => '</ol>' + figure('circuit'))
+      .replace(/<p class="formula">.*?<\/p>/g, (m) => (++n === 2 ? m + figure('area') : m));
+  }
 
   // Page title and description per language (search results, link previews).
   const META = {

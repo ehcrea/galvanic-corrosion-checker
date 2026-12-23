@@ -4,6 +4,7 @@ const assert = require('assert');
 const D = require('../js/data.js');
 const G = require('../js/calc.js');
 const I18N = require('../js/i18n.js');
+const L = require('../js/learn.js');
 const fs = require('fs');
 const path = require('path');
 
@@ -126,18 +127,20 @@ test('all data, note and advice texts are translated', () => {
   D.ENVIRONMENTS.forEach((e) => [e.short, e.name, e.desc, e.iso].forEach((x) => need.add(x)));
   D.AREAS.forEach((a) => { need.add(a.name); need.add(a.desc); });
   D.LEVELS.forEach((l) => { need.add(l.name); need.add(l.text); need.add(l.name + ' risk'); });
-  D.PRESETS.forEach((p) => need.add(p.name));
+  D.PRESETS.forEach((p) => { need.add(p.name); need.add(p.lesson); });
+  L.MEASURES.forEach((m) => need.add(m.name));
   // every note / advice the calculator can produce
   D.MATERIALS.forEach((a) => D.MATERIALS.forEach((b) => D.ENVIRONMENTS.forEach((e) => D.AREAS.forEach((ar) => {
     const r = G.assess(a.id, b.id, e.id, ar.id);
     r.notes.forEach((x) => need.add(x.text));
     r.advice.forEach((x) => need.add(x.text));
+    L.MEASURES.forEach((m) => need.add(L.cellState(r, m.id).text));
   }))));
   ['de', 'nl', 'tr', 'es'].forEach((l) => need.forEach((k) => assert.ok(d[l][k] !== undefined, `${l}: ${k}`)));
 });
 
-test('every t(\'…\') literal in app.js has a translation', () => {
-  const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
+test('every t(\'…\') literal in app.js and learn.js has a translation', () => {
+  const src = ['app.js', 'learn.js'].map((f) => fs.readFileSync(path.join(__dirname, '../js', f), 'utf8')).join('\n');
   const d = I18N.dict().de;
   const re = /\bt\('((?:[^'\\]|\\.)*)'/g;
   let m, count = 0;
@@ -148,6 +151,28 @@ test('every t(\'…\') literal in app.js has a translation', () => {
 test('long text blocks exist in every language', () => {
   const h = I18N.html();
   ['about', 'help', 'theory', 'refs'].forEach((k) => Object.keys(I18N.LANGS).forEach((l) => assert.ok(h[k][l] && h[k][l].length > 200, k + ' ' + l)));
+});
+
+test('animation: isolation and dryness stop the cell, coating only the anode deepens the attack', () => {
+  D.MATERIALS.forEach((a) => D.MATERIALS.forEach((b) => D.ENVIRONMENTS.forEach((e) => D.AREAS.forEach((ar) => {
+    const r = G.assess(a.id, b.id, e.id, ar.id);
+    const s = Object.fromEntries(L.MEASURES.map((m) => [m.id, L.cellState(r, m.id)]));
+    Object.values(s).forEach((x) => assert.ok(x.current >= 0 && x.current <= 1 && x.depth >= 0 && x.depth <= 1));
+    ['insulate', 'dry'].forEach((k) => assert.strictEqual(s[k].current + s[k].depth, 0));
+    if (r.same || r.inertAnode) { Object.values(s).forEach((x) => assert.strictEqual(x.depth, 0)); return; }
+    assert.ok(s.coatA.depth >= s.bare.depth, a.id + '/' + b.id);
+    assert.ok(s.coatC.depth <= Math.max(s.bare.depth, 0.03), a.id + '/' + b.id);
+  }))));
+});
+
+test('quiz couples have a clear answer and no metal repeats in a round', () => {
+  assert.ok(L.quizPool().length > 50);
+  L.quizPool().forEach(([a, b]) => { const c = G.couple(a, b); assert.ok(!c.overlap && !c.anode.inert && c.dE >= 0.12); });
+  for (let i = 0; i < 200; i++) {
+    const r = L.quizRound(5);
+    assert.strictEqual(r.length, 5);
+    assert.strictEqual(new Set(r.flat()).size, 10);
+  }
 });
 
 console.log(`\n${n} tests passed`);

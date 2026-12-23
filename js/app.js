@@ -25,6 +25,8 @@
 
   const DEFAULT = { a: 'ss316p', b: 'aluminium', env: 'harsh', area: 'similar' };
   const state = { ...DEFAULT };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastX = null; // previous marker position, so the marker can glide to the new one
 
   // ---------- state <-> URL ----------
   function readUrl() {
@@ -92,6 +94,7 @@
     renderMatrix(r);
     renderMatTable(r);
     renderLegend(r);
+    GALV_LEARN.render(r, state);
   }
 
   function renderMeter(r) {
@@ -124,13 +127,17 @@
       } else if (xb - xa < w) return;
       svg += `<text class="seg-label" x="${cx}" y="${y + 15}" text-anchor="middle">${esc(name)}</text>`;
     });
-    svg += `<path class="marker" d="M${mx - 7} ${y - 14}h14l-7 11z"/><rect class="marker" x="${mx - 1}" y="${y - 4}" width="2" height="${h + 8}"/>`;
+    svg += `<g class="glide"><path class="marker" d="M${mx - 7} ${y - 14}h14l-7 11z"/><rect class="marker" x="${mx - 1}" y="${y - 4}" width="2" height="${h + 8}"/>`;
     const anchor = mx < 60 ? 'start' : mx > W - 60 ? 'end' : 'middle';
-    svg += `<text class="marker-text" x="${mx}" y="${y - 18}" text-anchor="${anchor}">ΔE ${dV(r.dE)}</text>`;
+    svg += `<text class="marker-text" x="${mx}" y="${y - 18}" text-anchor="${anchor}">ΔE ${dV(r.dE)}</text></g>`;
     svg += `</svg>`;
     const m = $('#meter');
     m.className = 'meter';
     m.innerHTML = svg;
+    if (lastX !== null && Math.abs(lastX - mx) > 1 && !calm.matches) {
+      $('.glide', m).animate([{ transform: `translateX(${lastX - mx}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    lastX = mx;
     $('#env-badge').textContent = t('{env} · limit {v}', { env: envShort(r.env), v: dV(r.env.limit) });
     const el = $('#risk-text');
     LEVEL_CLS.forEach((c) => el.classList.remove(c));
@@ -153,7 +160,7 @@
     const W = 620, L = 252, R = 14, top = 30, rowH = 18;
     const lo = -1.7, hi = 0.35;
     const X = (v) => L + ((v - lo) / (hi - lo)) * (W - L - R);
-    const H = top + SORTED.length * rowH + 50;
+    const H = top + SORTED.length * rowH + 72;
     let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('Galvanic series chart'))}">`;
     for (let v = -1.6; v <= 0.31; v += 0.2) {
       const x = X(v);
@@ -161,8 +168,8 @@
       svg += `<text class="tick" x="${x}" y="${top - 10}" text-anchor="middle">${(v < -0.001 ? '−' : '') + num(Math.abs(v), 1)}</text>`;
     }
     svg += `<line class="zero" x1="${X(0)}" y1="${top - 6}" x2="${X(0)}" y2="${top + SORTED.length * rowH}"/>`;
-    svg += `<text class="end-label" x="${X(hi)}" y="${top + SORTED.length * rowH + 16}" text-anchor="end">${esc(t('NOBLE / CATHODIC →'))}</text>`;
-    svg += `<text class="end-label" x="${X(lo)}" y="${top + SORTED.length * rowH + 16}">${esc(t('← ACTIVE / ANODIC'))}</text>`;
+    svg += `<text class="end-label" x="${X(hi)}" y="${top + SORTED.length * rowH + 66}" text-anchor="end">${esc(t('NOBLE / CATHODIC →'))}</text>`;
+    svg += `<text class="end-label" x="${X(lo)}" y="${top + SORTED.length * rowH + 66}">${esc(t('← ACTIVE / ANODIC'))}</text>`;
     SORTED.forEach((m, i) => {
       const y = top + i * rowH;
       const role = r.same ? (m.id === r.a.id ? 'anode' : '') : m.id === r.anode.id ? 'anode' : m.id === r.cathode.id ? 'cathode' : '';
@@ -329,8 +336,21 @@
       try { localStorage.setItem('ehcrea.theme', next); } catch (e) { /* storage unavailable */ }
     });
 
+    GALV_LEARN.init((next) => {
+      Object.assign(state, next);
+      update();
+      $('#hero').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+
+    // Keep the inputs in view while the results scroll; a column taller than the window sticks at its bottom.
+    const inputs = $('#form');
+    const stick = () => { inputs.style.top = Math.min($('.topbar').offsetHeight + 16, innerHeight - inputs.offsetHeight - 16) + 'px'; };
+    if ('ResizeObserver' in window) new ResizeObserver(stick).observe(inputs);
+    window.addEventListener('resize', stick);
+
     syncInputs();
     render();
+    stick();
   }
 
   let toastTimer;
