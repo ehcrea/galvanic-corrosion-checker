@@ -3,7 +3,7 @@
 const I18N = require('../js/i18n.js');
 
 module.exports = {
-  base: 'https://ehcrea.github.io/galvanic-corrosion-checker/',
+  base: 'https://tools.ehcrea.com/galvanic-corrosion-checker/',
   repo: 'https://github.com/ehcrea/galvanic-corrosion-checker',
   name: 'Galvanic Corrosion Checker',
   ogImage: 'icons/og-image.png',

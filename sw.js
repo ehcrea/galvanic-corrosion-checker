@@ -10,7 +10,7 @@
  *   the cache.
  */
 'use strict';
-const CACHE = "galvanic-corrosion-checker-3077f8f4bf72";
+const CACHE = "galvanic-corrosion-checker-7b1ffe16b66e";
 const PREFIX = "galvanic-corrosion-checker-";
 const FILES = [
   "css/style.css",

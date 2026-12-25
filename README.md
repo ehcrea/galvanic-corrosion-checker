@@ -1,6 +1,6 @@
 # Galvanic Corrosion Checker
 
-**Live:** https://ehcrea.github.io/galvanic-corrosion-checker/
+**Live:** https://tools.ehcrea.com/galvanic-corrosion-checker/
 
 A browser-based tool to check the **galvanic (bimetallic) corrosion risk** of two materials in contact. Pick the two materials and the environment, and it shows:
 
