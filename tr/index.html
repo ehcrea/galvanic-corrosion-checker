@@ -43,7 +43,8 @@
   <meta name="apple-mobile-web-app-title" content="Galvanic">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link rel="stylesheet" href="../css/suite.css?v=4">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('galv.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -62,22 +63,27 @@
       <label class="preset">
         <span class="sr-only">Uygulama örneği</span>
         <select id="preset" aria-label="Uygulama örneği">
-          <option value="">Uygulama örneği yükle…</option>
+          <option value="">Örnek yükle…</option>
         </select>
       </label>
+      <button data-more type="button" class="btn" id="share" title="Bu çiftin bağlantısını kopyala">Bağlantıyı kopyala</button>
+      <button data-more type="button" class="btn" id="print" title="Bu sayfayı yazdır">Yazdır</button>
+      <button type="button" class="btn" id="help-open" title="Bu araç nasıl kullanılır">Yardım</button>
+      <button data-more type="button" class="btn" id="about-open" title="Bu araç hakkında">Hakkında</button>
       <label class="lang">
         <span class="sr-only">Dil</span>
         <select id="lang" aria-label="Dil"></select>
       </label>
-      <button type="button" class="btn" id="share" title="Bu çiftin bağlantısını kopyala">Bağlantıyı kopyala</button>
-      <button type="button" class="btn" id="print" title="Bu sayfayı yazdır">Yazdır</button>
-      <button type="button" class="btn" id="help-open" title="Bu araç nasıl kullanılır">Yardım</button>
-      <button type="button" class="btn" id="about-open" title="Bu araç hakkında">Hakkında</button>
-      <button type="button" class="btn btn-icon" id="theme" title="Açık/koyu temayı değiştir" aria-label="Temayı değiştir">
+      <button data-more type="button" class="btn btn-icon" id="theme" title="Açık/koyu temayı değiştir" aria-label="Temayı değiştir">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
       </button>
     </div>
   </header>
+
+  <section class="suite-ex" aria-labelledby="ex-title">
+    <h2 id="ex-title">Bir örnekle başlayın</h2>
+    <div class="suite-ex-list" id="ex-strip"></div>
+  </section>
 
   <main class="layout">
     <!-- ================= INPUTS ================= -->
@@ -276,9 +282,11 @@
 
   <footer class="site-footer">
     <span>© 2026 E. Tozlu</span>
+    <a href="https://tools.ehcrea.com/" data-suite="tools">Diğer mühendislik araçları</a>
     <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>
-    <a href="https://github.com/ehcrea/galvanic-corrosion-checker/blob/main/LICENSE" target="_blank" rel="noopener">MIT Lisansı</a>
-    <a href="#about" id="about-link">Hakkında</a>
+    <a href="https://github.com/ehcrea/galvanic-corrosion-checker/blob/main/LICENSE" target="_blank" rel="noopener" data-suite="license">MIT Lisansı</a>
+    <a href="#help" data-suite="help">Yardım</a>
+    <a href="#about" id="about-link" data-suite="about">Hakkında</a>
   </footer>
 
   <dialog class="about" id="about" aria-labelledby="about-title">
@@ -286,7 +294,7 @@
     <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Galvanik Korozyon Kontrolü</h2><p>Sürüm 1.1 · E. Tozlu</p></div></div>
 <p>Birbirine temas eden iki malzemenin galvanik korozyon riskini kontrol eden, tarayıcıda çalışan ücretsiz bir araç. Malzemeleri ve ortamı seçin: deniz suyu galvanik serisindeki potansiyel farkını, hangi malzemenin korozyona uğrayacağını, alan oranının etkisiyle renk kodlu riski ve önerileri gösterir. Tüm hesaplamalar tarayıcınızda yapılır.</p>
 <p>Potansiyeller ASTM G82 galvanik serisine (LaQue'ye göre) dayanır; ortam sınırları MIL-STD-889 ile kullanılan anodik indeks kılavuzunu izler. Yöntem, Teori bölümünde ve kaynak listesinde açıklanmıştır.</p>
-<p>E. Tozlu tarafından hazırlanmıştır. Diğer mühendislik araçları ve projeler: <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>E. Tozlu tarafından hazırlanmıştır. Diğer mühendislik araçları ve projeler: <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> ve <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p><a href="https://github.com/ehcrea/galvanic-corrosion-checker/blob/main/LICENSE" target="_blank" rel="noopener">MIT Lisansı</a> ile açık kaynaklıdır; kaynak kodu <a href="https://github.com/ehcrea/galvanic-corrosion-checker" target="_blank" rel="noopener">GitHub</a> üzerindedir.</p>
 <div class="about-support"><p><strong>İşinize yaradı mı?</strong> Bu araç herkes için ücretsizdir ve boş zamanlarımda yeni mühendislik araçları geliştiriyorum. Sizi korozyona uğramış bir bağlantıdan kurtardıysa veya öğrenmenize yardımcı olduysa, gelişimini Patreon üzerinden destekleyebilirsiniz. Teşekkürler!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Patreon'da destek ol</a></div>
 <p class="about-meta">Sonuçlar ön değerlendirme niteliğindedir. Kritik bağlantıları gerçek elektrolitte test ederek veya bir korozyon uzmanıyla doğrulayın.</p><!--/i18n:about--></div>
@@ -295,7 +303,7 @@
   <dialog class="about help" id="help" aria-labelledby="help-title">
     <form method="dialog"><button class="btn btn-icon about-close" title="Kapat" aria-label="Kapat">✕</button></form>
     <div data-i18n-html="help"><!--i18n:help--><h2 id="help-title">Galvanik Korozyon Kontrolü nasıl kullanılır</h2>
-<p>Yeni misiniz? Araç çubuğundaki <b>Uygulama örneği yükle…</b> menüsünden bir örnek seçin, ardından girdileri tek tek değiştirin.</p>
+<p>Yeni misiniz? Araç çubuğundaki <b>Örnek yükle…</b> menüsünden bir örnek seçin, ardından girdileri tek tek değiştirin.</p>
 <h3>Üç adım</h3>
 <ol>
 <li><b>Malzeme çifti</b>: birbirine temas eden iki malzemeyi seçin. Kaplamalı parçalarda kaplama metalini seçin. ⇅ ikisinin yerini değiştirir.</li>
@@ -322,10 +330,11 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../js/i18n.js?v=3"></script>
-  <script src="../js/data.js?v=3"></script>
-  <script src="../js/calc.js?v=3"></script>
-  <script src="../js/learn.js?v=3"></script>
-  <script src="../js/app.js?v=3"></script>
+  <script src="../js/i18n.js?v=4"></script>
+  <script src="../js/data.js?v=4"></script>
+  <script src="../js/calc.js?v=4"></script>
+  <script src="../js/learn.js?v=4"></script>
+  <script src="../js/app.js?v=4"></script>
+<script src="../js/suite.js?v=4" data-tool="galv"></script>
 </body>
 </html>

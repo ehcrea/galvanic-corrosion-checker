@@ -43,7 +43,8 @@
   <meta name="apple-mobile-web-app-title" content="Galvanic">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link rel="stylesheet" href="../css/suite.css?v=4">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = (localStorage.getItem('ehcrea.theme') || localStorage.getItem('galv.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage unavailable */ }
@@ -62,22 +63,27 @@
       <label class="preset">
         <span class="sr-only">Anwendungsbeispiel</span>
         <select id="preset" aria-label="Anwendungsbeispiel">
-          <option value="">Anwendungsbeispiel laden…</option>
+          <option value="">Beispiel laden…</option>
         </select>
       </label>
+      <button data-more type="button" class="btn" id="share" title="Link zu dieser Paarung kopieren">Link kopieren</button>
+      <button data-more type="button" class="btn" id="print" title="Diese Seite drucken">Drucken</button>
+      <button type="button" class="btn" id="help-open" title="So verwenden Sie diesen Prüfer">Hilfe</button>
+      <button data-more type="button" class="btn" id="about-open" title="Über diesen Prüfer">Über</button>
       <label class="lang">
         <span class="sr-only">Sprache</span>
         <select id="lang" aria-label="Sprache"></select>
       </label>
-      <button type="button" class="btn" id="share" title="Link zu dieser Paarung kopieren">Link kopieren</button>
-      <button type="button" class="btn" id="print" title="Diese Seite drucken">Drucken</button>
-      <button type="button" class="btn" id="help-open" title="So verwenden Sie diesen Prüfer">Hilfe</button>
-      <button type="button" class="btn" id="about-open" title="Über diesen Prüfer">Über</button>
-      <button type="button" class="btn btn-icon" id="theme" title="Hell/Dunkel umschalten" aria-label="Design umschalten">
+      <button data-more type="button" class="btn btn-icon" id="theme" title="Hell/Dunkel umschalten" aria-label="Design umschalten">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
       </button>
     </div>
   </header>
+
+  <section class="suite-ex" aria-labelledby="ex-title">
+    <h2 id="ex-title">Mit einem Beispiel starten</h2>
+    <div class="suite-ex-list" id="ex-strip"></div>
+  </section>
 
   <main class="layout">
     <!-- ================= INPUTS ================= -->
@@ -276,9 +282,11 @@
 
   <footer class="site-footer">
     <span>© 2026 E. Tozlu</span>
+    <a href="https://tools.ehcrea.com/" data-suite="tools">Weitere Ingenieur-Rechner</a>
     <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>
-    <a href="https://github.com/ehcrea/galvanic-corrosion-checker/blob/main/LICENSE" target="_blank" rel="noopener">MIT-Lizenz</a>
-    <a href="#about" id="about-link">Über</a>
+    <a href="https://github.com/ehcrea/galvanic-corrosion-checker/blob/main/LICENSE" target="_blank" rel="noopener" data-suite="license">MIT-Lizenz</a>
+    <a href="#help" data-suite="help">Hilfe</a>
+    <a href="#about" id="about-link" data-suite="about">Über</a>
   </footer>
 
   <dialog class="about" id="about" aria-labelledby="about-title">
@@ -286,7 +294,7 @@
     <div data-i18n-html="about"><!--i18n:about--><div class="about-head"><img src="../icons/favicon.svg" alt=""><div><h2 id="about-title">Kontaktkorrosions-Prüfer</h2><p>Version 1.1 · von E. Tozlu</p></div></div>
 <p>Ein kostenloses Werkzeug im Browser, das das Risiko der Kontaktkorrosion (galvanischen Korrosion) zweier sich berührender Werkstoffe prüft. Werkstoffe und Umgebung wählen: es zeigt die Potentialdifferenz in der galvanischen Spannungsreihe in Meerwasser, welcher Werkstoff korrodiert, ein farbcodiertes Risiko mit dem Einfluss des Flächenverhältnisses und Empfehlungen. Alle Berechnungen laufen in Ihrem Browser.</p>
 <p>Die Potentiale folgen der galvanischen Spannungsreihe aus ASTM G82 (nach LaQue); die Grenzwerte der Umgebungen folgen der Anodic-Index-Richtlinie, wie sie mit MIL-STD-889 verwendet wird. Der Theorieteil und das Literaturverzeichnis erklären die Methode.</p>
-<p>Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge und Projekte auf <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+<p>Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge und Projekte auf <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> und <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
 <p>Open Source unter der <a href="https://github.com/ehcrea/galvanic-corrosion-checker/blob/main/LICENSE" target="_blank" rel="noopener">MIT-Lizenz</a>; der Quellcode liegt auf <a href="https://github.com/ehcrea/galvanic-corrosion-checker" target="_blank" rel="noopener">GitHub</a>.</p>
 <div class="about-support"><p><strong>Hilfreich?</strong> Dieser Prüfer ist für alle kostenlos, und ich entwickle in meiner Freizeit neue Ingenieurwerkzeuge. Wenn er Ihnen eine korrodierte Verbindung erspart oder beim Lernen geholfen hat, können Sie die Entwicklung auf Patreon unterstützen. Danke!</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Unterstütze mich auf Patreon</a></div>
 <p class="about-meta">Die Ergebnisse sind eine Ersteinschätzung. Kritische Verbindungen durch Versuche im realen Elektrolyten oder mit einem Korrosionsfachmann bestätigen.</p><!--/i18n:about--></div>
@@ -295,7 +303,7 @@
   <dialog class="about help" id="help" aria-labelledby="help-title">
     <form method="dialog"><button class="btn btn-icon about-close" title="Schließen" aria-label="Schließen">✕</button></form>
     <div data-i18n-html="help"><!--i18n:help--><h2 id="help-title">So verwenden Sie den Kontaktkorrosions-Prüfer</h2>
-<p>Neu hier? Wählen Sie ein Beispiel unter <b>Anwendungsbeispiel laden…</b> in der Werkzeugleiste und ändern Sie dann jeweils eine Eingabe.</p>
+<p>Neu hier? Wählen Sie ein Beispiel unter <b>Beispiel laden…</b> in der Werkzeugleiste und ändern Sie dann jeweils eine Eingabe.</p>
 <h3>Drei Schritte</h3>
 <ol>
 <li><b>Werkstoffpaarung</b>: die beiden sich berührenden Werkstoffe wählen. Bei beschichteten Teilen das Überzugsmetall wählen. ⇅ tauscht sie.</li>
@@ -322,10 +330,11 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="../js/i18n.js?v=3"></script>
-  <script src="../js/data.js?v=3"></script>
-  <script src="../js/calc.js?v=3"></script>
-  <script src="../js/learn.js?v=3"></script>
-  <script src="../js/app.js?v=3"></script>
+  <script src="../js/i18n.js?v=4"></script>
+  <script src="../js/data.js?v=4"></script>
+  <script src="../js/calc.js?v=4"></script>
+  <script src="../js/learn.js?v=4"></script>
+  <script src="../js/app.js?v=4"></script>
+<script src="../js/suite.js?v=4" data-tool="galv"></script>
 </body>
 </html>

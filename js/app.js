@@ -272,8 +272,9 @@
     fillMaterials($('#mat-a'));
     fillMaterials($('#mat-b'));
     $('#area').innerHTML = D.AREAS.map((a) => `<option value="${a.id}">${esc(t(a.name))}</option>`).join('');
-    $('#preset').innerHTML = `<option value="">${esc(t('Load application example…'))}</option>` +
+    $('#preset').innerHTML = `<option value="">${esc(t('Load example…'))}</option>` +
       D.PRESETS.map((p, i) => `<option value="${i}">${esc(t(p.name))}</option>`).join('');
+    $('#ex-strip').innerHTML = D.PRESETS.map((p, i) => `<button type="button" data-ex="${i}">${esc(t(p.name))}</button>`).join('');
   }
 
   function init() {
@@ -294,14 +295,15 @@
     $('#area').addEventListener('change', (e) => { state.area = e.target.value; update(); });
     $('#swap').addEventListener('click', () => { [state.a, state.b] = [state.b, state.a]; update(); });
     $$('#env-picker button').forEach((b) => b.addEventListener('click', () => { state.env = b.dataset.env; update(); }));
-    $('#preset').addEventListener('change', (e) => {
-      const p = D.PRESETS[e.target.value];
+    const loadExample = (i) => {
+      const p = D.PRESETS[i];
       if (!p) return;
       Object.assign(state, { a: p.a, b: p.b, env: p.env, area: p.area });
       update();
       toast(t('Loaded example: {name}', { name: p.name }));
-      e.target.value = '';
-    });
+    };
+    $('#preset').addEventListener('change', (e) => { loadExample(e.target.value); e.target.value = ''; });
+    $('#ex-strip').addEventListener('click', (e) => { const b = e.target.closest('[data-ex]'); if (b) loadExample(b.dataset.ex); });
 
     // tooltips: click / tap shows the title as a toast (touch screens)
     document.addEventListener('click', (e) => {

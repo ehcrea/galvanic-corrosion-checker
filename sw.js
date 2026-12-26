@@ -10,10 +10,11 @@
  *   the cache.
  */
 'use strict';
-const CACHE = "galvanic-corrosion-checker-e1de5e4c0a1a";
+const CACHE = "galvanic-corrosion-checker-8212daae8da4";
 const PREFIX = "galvanic-corrosion-checker-";
 const FILES = [
   "css/style.css",
+  "css/suite.css",
   "de/",
   "es/",
   "icons/app-icon-180.png",
@@ -30,6 +31,7 @@ const FILES = [
   "js/data.js",
   "js/i18n.js",
   "js/learn.js",
+  "js/suite.js",
   "manifest.webmanifest",
   "nl/",
   "tr/"

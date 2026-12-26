@@ -26,8 +26,10 @@
     ['Galvanic Corrosion Checker', 'Kontaktkorrosions-Prüfer', 'Galvanische-corrosiecheck', 'Galvanik Korozyon Kontrolü', 'Comprobador de corrosión galvánica'],
     ['Dissimilar metal couples · ASTM G82 seawater series · v1.1', 'Paarungen unterschiedlicher Metalle · ASTM-G82-Meerwasserreihe · v1.1', 'Combinaties van ongelijke metalen · ASTM G82-zeewaterreeks · v1.1', 'Farklı metal çiftleri · ASTM G82 deniz suyu serisi · v1.1', 'Pares de metales distintos · serie en agua de mar ASTM G82 · v1.1'],
     ['Application example', 'Anwendungsbeispiel', 'Toepassingsvoorbeeld', 'Uygulama örneği', 'Ejemplo de aplicación'],
-    ['Load application example…', 'Anwendungsbeispiel laden…', 'Toepassingsvoorbeeld laden…', 'Uygulama örneği yükle…', 'Cargar ejemplo de aplicación…'],
+    ['Load example…', 'Beispiel laden…', 'Voorbeeld laden…', 'Örnek yükle…', 'Cargar ejemplo…'],
     ['Copy a link containing this couple', 'Link zu dieser Paarung kopieren', 'Link naar deze combinatie kopiëren', 'Bu çiftin bağlantısını kopyala', 'Copiar un enlace con este par'],
+    ['Start from an example', 'Mit einem Beispiel starten', 'Begin met een voorbeeld', 'Bir örnekle başlayın', 'Empiece con un ejemplo'],
+    ['More engineering tools', 'Weitere Ingenieur-Rechner', 'Meer engineeringtools', 'Diğer mühendislik araçları', 'Más herramientas de ingeniería'],
     ['Copy link', 'Link kopieren', 'Link kopiëren', 'Bağlantıyı kopyala', 'Copiar enlace'],
     ['Print this page', 'Diese Seite drucken', 'Deze pagina afdrukken', 'Bu sayfayı yazdır', 'Imprimir esta página'],
     ['Print', 'Drucken', 'Afdrukken', 'Yazdır', 'Imprimir'],
@@ -646,6 +648,7 @@
   // Blocks with inline markup, translated as a whole (static, trusted content).
   const REPO = 'https://github.com/ehcrea/galvanic-corrosion-checker';
   const PATREON = '<a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> ';
+  const tools = '<a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a>';
   const ehcrea = '<a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>';
   const lic = (t) => `<a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">${t}</a>`;
   const gh = '<a href="' + REPO + '" target="_blank" rel="noopener">GitHub</a>';
@@ -655,31 +658,31 @@
     about: {
       en: head('Galvanic Corrosion Checker', 'Version 1.1 · by E. Tozlu') + `<p>A free, browser-based tool to check the galvanic corrosion risk of two materials in contact. Pick the materials and the environment: it shows the potential difference in the seawater galvanic series, which material corrodes, and a colour-coded risk with the effect of the area ratio, plus recommendations. All calculations run in your browser.</p>
 <p>Potentials follow the galvanic series of ASTM G82 (after LaQue); the environment limits follow the anodic-index guidance used with MIL-STD-889. The Theory section and the reference list explain the method.</p>
-<p>Made by E. Tozlu. More engineering tools and projects at ${ehcrea}.</p>
+<p>Made by E. Tozlu. More engineering tools and projects at ${tools} and ${ehcrea}.</p>
 <p>Open source under the ${lic('MIT License')}; the source code is on ${gh}.</p>
 <div class="about-support"><p><strong>Found it useful?</strong> This checker is free for everyone and I keep building new engineering tools in my spare time. If it saved you from a corroded joint or helped you learn, you can support its development on Patreon. Thank you!</p>${PATREON}Support me on Patreon</a></div>
 <p class="about-meta">Results are screening guidance. Confirm critical joints by testing in the real electrolyte or with a corrosion specialist.</p>`,
       de: head('Kontaktkorrosions-Prüfer', 'Version 1.1 · von E. Tozlu') + `<p>Ein kostenloses Werkzeug im Browser, das das Risiko der Kontaktkorrosion (galvanischen Korrosion) zweier sich berührender Werkstoffe prüft. Werkstoffe und Umgebung wählen: es zeigt die Potentialdifferenz in der galvanischen Spannungsreihe in Meerwasser, welcher Werkstoff korrodiert, ein farbcodiertes Risiko mit dem Einfluss des Flächenverhältnisses und Empfehlungen. Alle Berechnungen laufen in Ihrem Browser.</p>
 <p>Die Potentiale folgen der galvanischen Spannungsreihe aus ASTM G82 (nach LaQue); die Grenzwerte der Umgebungen folgen der Anodic-Index-Richtlinie, wie sie mit MIL-STD-889 verwendet wird. Der Theorieteil und das Literaturverzeichnis erklären die Methode.</p>
-<p>Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge und Projekte auf ${ehcrea}.</p>
+<p>Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge und Projekte auf ${tools} und ${ehcrea}.</p>
 <p>Open Source unter der ${lic('MIT-Lizenz')}; der Quellcode liegt auf ${gh}.</p>
 <div class="about-support"><p><strong>Hilfreich?</strong> Dieser Prüfer ist für alle kostenlos, und ich entwickle in meiner Freizeit neue Ingenieurwerkzeuge. Wenn er Ihnen eine korrodierte Verbindung erspart oder beim Lernen geholfen hat, können Sie die Entwicklung auf Patreon unterstützen. Danke!</p>${PATREON}Unterstütze mich auf Patreon</a></div>
 <p class="about-meta">Die Ergebnisse sind eine Ersteinschätzung. Kritische Verbindungen durch Versuche im realen Elektrolyten oder mit einem Korrosionsfachmann bestätigen.</p>`,
       nl: head('Galvanische-corrosiecheck', 'Versie 1.1 · door E. Tozlu') + `<p>Een gratis tool in de browser die het risico op galvanische corrosie van twee materialen die elkaar raken controleert. Kies de materialen en de omgeving: de tool toont het potentiaalverschil in de galvanische reeks in zeewater, welk materiaal corrodeert, een risico met kleurcode inclusief het effect van de oppervlakteverhouding, en aanbevelingen. Alle berekeningen draaien in uw browser.</p>
 <p>De potentialen volgen de galvanische reeks van ASTM G82 (naar LaQue); de grenzen per omgeving volgen de anodische-indexrichtlijn die met MIL-STD-889 wordt gebruikt. Het theoriedeel en de literatuurlijst lichten de methode toe.</p>
-<p>Gemaakt door E. Tozlu. Meer engineeringtools en projecten op ${ehcrea}.</p>
+<p>Gemaakt door E. Tozlu. Meer engineeringtools en projecten op ${tools} en ${ehcrea}.</p>
 <p>Open source onder de ${lic('MIT-licentie')}; de broncode staat op ${gh}.</p>
 <div class="about-support"><p><strong>Nuttig gevonden?</strong> Deze check is gratis voor iedereen en ik bouw in mijn vrije tijd nieuwe engineeringtools. Heeft hij u een gecorrodeerde verbinding bespaard of geholpen bij het leren, dan kunt u de ontwikkeling steunen via Patreon. Dank u!</p>${PATREON}Steun mij op Patreon</a></div>
 <p class="about-meta">De resultaten zijn een eerste beoordeling. Bevestig kritische verbindingen met proeven in de echte elektrolyt of met een corrosiespecialist.</p>`,
       tr: head('Galvanik Korozyon Kontrolü', 'Sürüm 1.1 · E. Tozlu') + `<p>Birbirine temas eden iki malzemenin galvanik korozyon riskini kontrol eden, tarayıcıda çalışan ücretsiz bir araç. Malzemeleri ve ortamı seçin: deniz suyu galvanik serisindeki potansiyel farkını, hangi malzemenin korozyona uğrayacağını, alan oranının etkisiyle renk kodlu riski ve önerileri gösterir. Tüm hesaplamalar tarayıcınızda yapılır.</p>
 <p>Potansiyeller ASTM G82 galvanik serisine (LaQue'ye göre) dayanır; ortam sınırları MIL-STD-889 ile kullanılan anodik indeks kılavuzunu izler. Yöntem, Teori bölümünde ve kaynak listesinde açıklanmıştır.</p>
-<p>E. Tozlu tarafından hazırlanmıştır. Diğer mühendislik araçları ve projeler: ${ehcrea}.</p>
+<p>E. Tozlu tarafından hazırlanmıştır. Diğer mühendislik araçları ve projeler: ${tools} ve ${ehcrea}.</p>
 <p>${lic('MIT Lisansı')} ile açık kaynaklıdır; kaynak kodu ${gh} üzerindedir.</p>
 <div class="about-support"><p><strong>İşinize yaradı mı?</strong> Bu araç herkes için ücretsizdir ve boş zamanlarımda yeni mühendislik araçları geliştiriyorum. Sizi korozyona uğramış bir bağlantıdan kurtardıysa veya öğrenmenize yardımcı olduysa, gelişimini Patreon üzerinden destekleyebilirsiniz. Teşekkürler!</p>${PATREON}Patreon'da destek ol</a></div>
 <p class="about-meta">Sonuçlar ön değerlendirme niteliğindedir. Kritik bağlantıları gerçek elektrolitte test ederek veya bir korozyon uzmanıyla doğrulayın.</p>`,
       es: head('Comprobador de corrosión galvánica', 'Versión 1.1 · por E. Tozlu') + `<p>Una herramienta gratuita en el navegador para comprobar el riesgo de corrosión galvánica de dos materiales en contacto. Elija los materiales y el entorno: muestra la diferencia de potencial en la serie galvánica en agua de mar, qué material se corroe, un riesgo con código de colores que incluye el efecto de la relación de áreas, y recomendaciones. Todos los cálculos se hacen en su navegador.</p>
 <p>Los potenciales siguen la serie galvánica de ASTM G82 (según LaQue); los límites por entorno siguen la guía del índice anódico usada con MIL-STD-889. La sección de teoría y la lista de referencias explican el método.</p>
-<p>Hecho por E. Tozlu. Más herramientas y proyectos de ingeniería en ${ehcrea}.</p>
+<p>Hecho por E. Tozlu. Más herramientas y proyectos de ingeniería en ${tools} y ${ehcrea}.</p>
 <p>Código abierto bajo la ${lic('Licencia MIT')}; el código fuente está en ${gh}.</p>
 <div class="about-support"><p><strong>¿Le ha sido útil?</strong> Este comprobador es gratuito para todos y sigo creando herramientas de ingeniería en mi tiempo libre. Si le ha evitado una unión corroída o le ha ayudado a aprender, puede apoyar su desarrollo en Patreon. ¡Gracias!</p>${PATREON}Apóyame en Patreon</a></div>
 <p class="about-meta">Los resultados son una evaluación preliminar. Confirme las uniones críticas con ensayos en el electrolito real o con un especialista en corrosión.</p>`,
@@ -687,7 +690,7 @@
 
     help: {
       en: `<h2 id="help-title">How to use the Galvanic Corrosion Checker</h2>
-<p>New here? Pick an example from <b>Load application example…</b> in the toolbar, then change one input at a time.</p>
+<p>New here? Pick an example from <b>Load example…</b> in the toolbar, then change one input at a time.</p>
 <h3>Three steps</h3>
 <ol>
 <li><b>Material couple</b>: choose the two materials that touch. For plated parts choose the plating metal. ⇅ swaps them.</li>
@@ -711,7 +714,7 @@
 </ul>
 <p class="about-meta">The galvanic series ranks risk but does not give corrosion rates. Confirm critical joints by testing.</p>`,
       de: `<h2 id="help-title">So verwenden Sie den Kontaktkorrosions-Prüfer</h2>
-<p>Neu hier? Wählen Sie ein Beispiel unter <b>Anwendungsbeispiel laden…</b> in der Werkzeugleiste und ändern Sie dann jeweils eine Eingabe.</p>
+<p>Neu hier? Wählen Sie ein Beispiel unter <b>Beispiel laden…</b> in der Werkzeugleiste und ändern Sie dann jeweils eine Eingabe.</p>
 <h3>Drei Schritte</h3>
 <ol>
 <li><b>Werkstoffpaarung</b>: die beiden sich berührenden Werkstoffe wählen. Bei beschichteten Teilen das Überzugsmetall wählen. ⇅ tauscht sie.</li>
@@ -735,7 +738,7 @@
 </ul>
 <p class="about-meta">Die Spannungsreihe ordnet das Risiko ein, liefert aber keine Korrosionsraten. Kritische Verbindungen durch Versuche bestätigen.</p>`,
       nl: `<h2 id="help-title">Zo gebruikt u de galvanische-corrosiecheck</h2>
-<p>Nieuw hier? Kies een voorbeeld via <b>Toepassingsvoorbeeld laden…</b> in de werkbalk en wijzig daarna één invoer tegelijk.</p>
+<p>Nieuw hier? Kies een voorbeeld via <b>Voorbeeld laden…</b> in de werkbalk en wijzig daarna één invoer tegelijk.</p>
 <h3>Drie stappen</h3>
 <ol>
 <li><b>Materiaalcombinatie</b>: kies de twee materialen die elkaar raken. Kies bij gecoate delen het metaal van de deklaag. ⇅ wisselt ze om.</li>
@@ -759,7 +762,7 @@
 </ul>
 <p class="about-meta">De galvanische reeks rangschikt het risico maar geeft geen corrosiesnelheden. Bevestig kritische verbindingen met proeven.</p>`,
       tr: `<h2 id="help-title">Galvanik Korozyon Kontrolü nasıl kullanılır</h2>
-<p>Yeni misiniz? Araç çubuğundaki <b>Uygulama örneği yükle…</b> menüsünden bir örnek seçin, ardından girdileri tek tek değiştirin.</p>
+<p>Yeni misiniz? Araç çubuğundaki <b>Örnek yükle…</b> menüsünden bir örnek seçin, ardından girdileri tek tek değiştirin.</p>
 <h3>Üç adım</h3>
 <ol>
 <li><b>Malzeme çifti</b>: birbirine temas eden iki malzemeyi seçin. Kaplamalı parçalarda kaplama metalini seçin. ⇅ ikisinin yerini değiştirir.</li>
@@ -783,7 +786,7 @@
 </ul>
 <p class="about-meta">Galvanik seri riski sıralar ancak korozyon hızı vermez. Kritik bağlantıları testle doğrulayın.</p>`,
       es: `<h2 id="help-title">Cómo usar el comprobador de corrosión galvánica</h2>
-<p>¿Es nuevo? Elija un ejemplo en <b>Cargar ejemplo de aplicación…</b> en la barra de herramientas y luego cambie una entrada cada vez.</p>
+<p>¿Es nuevo? Elija un ejemplo en <b>Cargar ejemplo…</b> en la barra de herramientas y luego cambie una entrada cada vez.</p>
 <h3>Tres pasos</h3>
 <ol>
 <li><b>Par de materiales</b>: elija los dos materiales que se tocan. Para piezas recubiertas elija el metal del recubrimiento. ⇅ los intercambia.</li>
